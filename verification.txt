@@ -1,0 +1,6 @@
+Conditional orbit means: 74
+Invariant subgroup and quotient tests: 864
+Unique translated intersections: 4550
+Twisted commutator reconstructions: 90
+Boundary truncation tests: 35392
+All finite checks passed.
