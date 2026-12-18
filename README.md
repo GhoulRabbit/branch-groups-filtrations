@@ -24,7 +24,7 @@ The Python checks at the root document the construction in version 1. For the st
 
 Astra, the OpenAI Codex assistant, developed the proofs, wrote the manuscript and implemented the Lean verification. The separate finite computations at the root are from version 1. This is a preprint.
 
-PDF SHA-256 `dec880407ef46f1eae8f55c37d069c9b196383566e07ee1cbcfdbd1f643b0140`.
+PDF SHA-256 `2f8c72c7f339195e42d605468313505b8f0fb474e2e82b1b359f9b34486cf8df`.
 
 ## Citation
 
