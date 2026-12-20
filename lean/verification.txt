@@ -3,11 +3,27 @@ All local modules rebuilt in an empty object directory.
 Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
 Compiler option: -DwarningAsError=true
 
+BqActive.lean  SHA-256 7f9550af3a35d680c4fca70a63a5060692f4751c6372f1b03d9a8b5ef5e22d9b
+  BranchCode.roof_iff [Classical.choice, Quot.sound, propext]
+  BranchCode.roof_inc [Classical.choice, Quot.sound, propext]
+  BranchCode.roof_max [Classical.choice, Quot.sound, propext]
+  BranchCode.err_pos [Classical.choice, Quot.sound, propext]
+  BranchCode.local_err [Classical.choice, Quot.sound, propext]
 BqAllKernels.lean  SHA-256 4a3482c69a3e8fddf326e87d1993b64a3f5449211e85fe248273d727d527d40c
   PatternCharacters.RegularTree.Branch.Bracket.weaken [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.large_level [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.all_levels [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.uniform_dimension [Classical.choice, Quot.sound, propext]
+BqApprox.lean  SHA-256 6621336a594961e755f4f72c38c32138be3ffca5da7ea9b867c8802c1c2b2ce9
+  BranchCode.cut_cost [Classical.choice, Quot.sound, propext]
+  BranchCode.cut_precise [Classical.choice, Quot.sound, propext]
+BqBlock.lean  SHA-256 e1819b3cfcb5fc04069d69477efeeedebaca86dca30cc7d6cefef50cc3f1cbb0
+  BranchCode.pre_data [Classical.choice, Quot.sound, propext]
+  BranchCode.planted_in [Classical.choice, Quot.sound, propext]
+  BranchCode.panel_on [Classical.choice, Quot.sound, propext]
+  BranchCode.panel_off [Classical.choice, Quot.sound, propext]
+  BranchCode.plant_inj [Classical.choice, Quot.sound, propext]
+  BranchCode.plant_roof [Classical.choice, Quot.sound, propext]
 BqCapacity.lean  SHA-256 f95f24b56c1f4796aeed8ad66a7a79a89caf02a5ac5a3a97d0ae323d7e2ea118
   PatternCharacters.RegularTree.Branch.cap_upper [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.cap_lower [Classical.choice, Quot.sound, propext]
@@ -48,6 +64,9 @@ BqCopy.lean  SHA-256 5a845cdb42f83f81ff75b179ebfd3790187505dc1349df09f7269604305
   PatternCharacters.RegularTree.Branch.disjoint_commute [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.apart.symm []
   PatternCharacters.RegularTree.Branch.apart_row []
+BqCutSize.lean  SHA-256 a1e9004031f2e166c53e65291eb08c80cb2d859a58f5804ac84f8755b1c40bbe
+  BranchCode.cut_size [Classical.choice, Quot.sound, propext]
+  BranchCode.cut_lower [Classical.choice, Quot.sound, propext]
 BqCycles.lean  SHA-256 2b84326605cbbe44afc3fb0dfd85a4dff77caf5bdbcc563dd1ac7eb93a77939e
   PatternCharacters.RegularTree.Branch.trim [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.skip_child [Classical.choice, Quot.sound, propext]
@@ -82,11 +101,33 @@ BqDepth.lean  SHA-256 4e62ba44f8633b96a84f0e70d51457ac2de3f7ff120264fd5bae1d1ef9
   PatternCharacters.RegularTree.Branch.hit_query [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.patch_query [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.row_query [Classical.choice, Quot.sound, propext]
+BqDepthPrice.lean  SHA-256 62ba9dc1906b078ba8a60968f7d1eb43100ae39a041a6ca787699ac17f2a08dc
+  BranchCode.depth_price [Classical.choice, Quot.sound, propext]
+  BranchCode.roof_gap [Classical.choice, Quot.sound, propext]
+  BranchCode.price_comparison [Classical.choice, Quot.sound, propext]
 BqDigits.lean  SHA-256 52333de7ddb9e458337f723a90d53cde0bf3f0f771c300088a932d5721bc9721
   PatternCharacters.RegularTree.Branch.make_digits [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.addr_inj [Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.addr_small []
   PatternCharacters.RegularTree.Branch.addr_bound []
+BqEntropy.lean  SHA-256 f96ec4e2ca415821f2e048976d837f2dfbad3c407c0c2e6e124aab0a734307b9
+  BranchCode.supermodular [Classical.choice, Quot.sound, propext]
+  BranchCode.transitive_bound [Classical.choice, Quot.sound, propext]
+  BranchCode.moved_bound [Classical.choice, Quot.sound, propext]
+BqErase.lean  SHA-256 ea97dccea8a03820e2f0c3adb2e50a904c7ca3b9968273e548d9130fa4c383aa
+  BranchCode.gate_restrict [Classical.choice, Quot.sound, propext]
+  BranchCode.drop_gate [Classical.choice, Quot.sound, propext]
+  BranchCode.drop_closed [Classical.choice, Quot.sound, propext]
+  BranchCode.drop_difference [Classical.choice, Quot.sound, propext]
+  BranchCode.enlarge [Classical.choice, Quot.sound, propext]
+BqEstimate.lean  SHA-256 4292d344d10231322cd3b2103d6ce986a7f4adfe4cddd7060915cb437a2762f5
+  BranchCode.scale_move [Classical.choice, Quot.sound, propext]
+  BranchCode.cap_shift [Classical.choice, Quot.sound, propext]
+  BranchCode.row_estimate [Classical.choice, Quot.sound, propext]
+BqFactor.lean  SHA-256 6406f4426984858741cccbb24cc2108e1c781a348d484f827db6462ce5f45ad8
+  BranchCode.factor [Classical.choice, Quot.sound, propext]
+  BranchCode.product_finite [Classical.choice, Quot.sound, propext]
+  BranchCode.independent [Classical.choice, Quot.sound, propext]
 BqGlue.lean  SHA-256 7995bbb4699fae473c812994058c9cb53053af16f27d1dbda61966b9c0d86151
   PatternCharacters.RegularTree.Branch.realize [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Antichain.inj [Classical.choice, Quot.sound, propext]
@@ -99,6 +140,17 @@ BqGlue.lean  SHA-256 7995bbb4699fae473c812994058c9cb53053af16f27d1dbda61966b9c0d
   PatternCharacters.RegularTree.Branch.Fits.inv [Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Fits.in_group [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Antichain.row []
+BqHit.lean  SHA-256 ccaebb8cfc97288e4970ed6b81efa23f28af221cc8bbf7c5d75af49a4f432363
+  BranchCode.strike [Classical.choice, Quot.sound, propext]
+  BranchCode.available_turn [Quot.sound, propext]
+  BranchCode.point_bracket [Quot.sound, propext]
+  BranchCode.one_hit [Classical.choice, Quot.sound, propext]
+  BranchCode.propagate [Classical.choice, Quot.sound, propext]
+  BranchCode.lift_witness [Classical.choice, Quot.sound, propext]
+BqInside.lean  SHA-256 08bccae4a3cf7d5faa4074b691671b17cdc419f1bb9653180eef29ad0f69e533
+  BranchCode.normal_step [Quot.sound, propext]
+  BranchCode.takes_derived [Classical.choice, Quot.sound, propext]
+  BranchCode.portion_off [Classical.choice, Quot.sound, propext]
 BqKernel.lean  SHA-256 8098a8344ab8810b18611cecec3cf0b9ba9f139bf4c44360c8498c89c8aaf4a9
   PatternCharacters.RegularTree.Branch.Kernel.closed [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Agreement.place_at [Classical.choice, Quot.sound, propext]
@@ -110,6 +162,13 @@ BqKernel.lean  SHA-256 8098a8344ab8810b18611cecec3cf0b9ba9f139bf4c44360c8498c89c
   PatternCharacters.RegularTree.Branch.System.mover [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.Kernel.detected [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.sandwich [Classical.choice, Quot.sound, propext]
+BqLevel.lean  SHA-256 291dd5eb73b6e4c849396dc39c1fdafb8a8fed9740fcd6811c8bbdeaf8df5738
+  BranchCode.derived_system [Classical.choice, Quot.sound, propext]
+  BranchCode.row_kernel [Classical.choice, Quot.sound, propext]
+  BranchCode.pic_closure [Classical.choice, Quot.sound, propext]
+  BranchCode.pic_inter [Classical.choice, Quot.sound, propext]
+  BranchCode.row_cost [Classical.choice, Quot.sound, propext]
+  BranchCode.block_cost [Classical.choice, Quot.sound, propext]
 BqLimits.lean  SHA-256 3046ce7508095d724e1c3c19e721d552adcb897eed63a5504de18448d530f1f4
   PatternCharacters.RegularTree.Branch.log_ratio_limit [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.from_quotients [Classical.choice, Quot.sound, propext]
@@ -148,6 +207,18 @@ BqMarker.lean  SHA-256 20922017285c6294a18d9cb66c022cf845b40cf00c203846d68917043
   PatternCharacters.RegularTree.Branch.shifted_hit [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.shifted_zero [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.marker_read [Classical.choice, Quot.sound, propext]
+BqMasks.lean  SHA-256 f427aa083a91c4158dbc76b2ceeda62baaec5317719e33145596605060d7ff86
+  BranchCode.gate_inv [Classical.choice, Quot.sound, propext]
+  BranchCode.gate_comm [Classical.choice, Quot.sound, propext]
+  BranchCode.atom_inv [Classical.choice, Quot.sound, propext]
+  BranchCode.atom_comm [Classical.choice, Quot.sound, propext]
+  BranchCode.atom_turn [Classical.choice, Quot.sound, propext]
+  BranchCode.gate_turn [Classical.choice, Quot.sound, propext]
+BqMovedCut.lean  SHA-256 8b2701eb4cda6f282a1db8c1a2dc2632a3b263965ebcac51e6cb90fd40a12da6
+  BranchCode.cut_le [Classical.choice, Quot.sound, propext]
+  BranchCode.cut_out [Quot.sound, propext]
+  BranchCode.cut_in [Classical.choice, Quot.sound, propext]
+  BranchCode.cut_dom [Classical.choice, Quot.sound, propext]
 BqNormal.lean  SHA-256 d81a600b9ba0c9cab8612a466569949c621c58a78f072fa23286a630ad7e45b9
   PatternCharacters.RegularTree.Branch.commuting_gen [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.comm_span [Classical.choice, Quot.sound, propext]
@@ -155,6 +226,10 @@ BqNormal.lean  SHA-256 d81a600b9ba0c9cab8612a466569949c621c58a78f072fa23286a630a
   PatternCharacters.RegularTree.Branch.derived_span [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.conductor_invariant [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.decode_span [Classical.choice, Quot.sound, propext]
+BqNormalSum.lean  SHA-256 c3e5184b811f0db470913b8ba5db0ab45bb192ca6263e7420e9e1969366f7625
+  BranchCode.parts_together [Classical.choice, Quot.sound, propext]
+  BranchCode.from_slots [Classical.choice, Quot.sound, propext]
+  BranchCode.drop_loss [Classical.choice, Quot.sound, propext]
 BqOpen.lean  SHA-256 35204176dd8c73368281bbf75dd1afbf6dde83d007d25d472be7aa5e33fee63c
   PatternCharacters.RegularTree.Branch.exp_mod [propext]
   PatternCharacters.RegularTree.Branch.small_list [Classical.choice, Quot.sound, propext]
@@ -209,11 +284,23 @@ BqPeriod.lean  SHA-256 11cea79b8cb906d3cbb7e5c000446e4fbbaea0189aafb0467000c5b99
   PatternCharacters.RegularTree.Branch.twist_loop [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.return_choice [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.twist_move [Classical.choice, Quot.sound, propext]
+BqPortion.lean  SHA-256 63f3acc00c71f4223aafdee728606864fbca4f053bf6fd48ba1304fe15619d30
+  BranchCode.rel_pos [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_rel [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_pair [Classical.choice, Quot.sound, propext]
+  BranchCode.part_le [Classical.choice, Quot.sound, propext]
+  BranchCode.part_empty [Classical.choice, Quot.sound, propext]
+  BranchCode.part_inter [Classical.choice, Quot.sound, propext]
+  BranchCode.part_rotate [Classical.choice, Quot.sound, propext]
 BqPower.lean  SHA-256 7d648a6cac324e4d74814bc36da0323eb048366c5a2d41ed4e9e83590df5534c
   PatternCharacters.RegularTree.Branch.convert_rate [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.height_upper [Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.height_plan [Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.rate_choice [Classical.choice, Quot.sound, propext]
+BqProgram.lean  SHA-256 8967509833fa4ab9075839eb46b20feb6872cd2e8fa93eac9a232cfe0a9e9ed0
+  BranchCode.step [Classical.choice, Quot.sound, propext]
+  BranchCode.program [Classical.choice, Quot.sound, propext]
+  BranchCode.every_target [Classical.choice, Quot.sound, propext]
 BqProjection.lean  SHA-256 fab458121aa2685bfe8520462162144ea70828c7a2e9790738f79437bd773a2a
   PatternCharacters.RegularTree.Branch.private_card [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.private_le [Classical.choice, Quot.sound, propext]
@@ -225,6 +312,10 @@ BqProjection.lean  SHA-256 fab458121aa2685bfe8520462162144ea70828c7a2e9790738f79
   PatternCharacters.RegularTree.Branch.project_diff [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.project_fin [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.project_lo [Classical.choice, Quot.sound, propext]
+BqPush.lean  SHA-256 ba7365dcdf898f550f139c2418ffef9a6de59e84cb176a8a3777a28db16082ac
+  BranchCode.pass_index [Classical.choice, Quot.sound, propext]
+  BranchCode.pushes [Classical.choice, Quot.sound, propext]
+  BranchCode.dual_push [Classical.choice, Quot.sound, propext]
 BqRate.lean  SHA-256 81916aa0d94615fbe43e7a76c46acc24924d580100f7975c81e834717f4370c1
   PatternCharacters.RegularTree.Branch.real_base [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.base_unit [Classical.choice, Quot.sound, propext]
@@ -248,6 +339,25 @@ BqRelative.lean  SHA-256 5084fa5436c408947fab28ab5d1cc7609d38b5e537e8b38fd5223bc
   PatternCharacters.RegularTree.Branch.coeff_one [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.relative_error [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.cylinder_error [Classical.choice, Quot.sound, propext]
+BqRowImage.lean  SHA-256 83db00c8843c3cc8802bc1dc0df3a7a0b05402e18a98f9e526718425aa3cef85
+  BranchCode.onRow_apply [Quot.sound, propext]
+  BranchCode.onRow_ker [Classical.choice, Quot.sound, propext]
+  BranchCode.row_transitive [Classical.choice, Quot.sound, propext]
+  BranchCode.picture_mono [Classical.choice, Quot.sound, propext]
+  BranchCode.active_mono [Classical.choice, Quot.sound, propext]
+  BranchCode.active_join [Classical.choice, Quot.sound, propext]
+  BranchCode.picture_size [Classical.choice, Quot.sound, propext]
+  BranchCode.grow_active [Classical.choice, Quot.sound, propext]
+  BranchCode.fraction_le [Classical.choice, Quot.sound, propext]
+  BranchCode.fraction_mono [Classical.choice, Quot.sound, propext]
+BqSaturated.lean  SHA-256 68a4de5bfae2869cf935c0076677afdee64267133c0d6e939f604b17b64a189a
+  BranchCode.fraction_cap [Classical.choice, Quot.sound, propext]
+  BranchCode.approx [Classical.choice, Quot.sound, propext]
+  BranchCode.sup_gap [Classical.choice, Quot.sound, propext]
+  BranchCode.cut_small [Classical.choice, Quot.sound, propext]
+  BranchCode.Saturated.scale [Classical.choice, Quot.sound, propext]
+  BranchCode.Saturated.down [Classical.choice, Quot.sound, propext]
+  BranchCode.root_sat [Classical.choice, Quot.sound, propext]
 BqScale.lean  SHA-256 9e29e7f72c71adff9507d9a9e0b26d57caec7bc85e6d6a10f920e5e4d36a52d1
   PatternCharacters.RegularTree.Branch.letters_pos [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.cut_step [Classical.choice, Quot.sound, propext]
@@ -256,6 +366,28 @@ BqScale.lean  SHA-256 9e29e7f72c71adff9507d9a9e0b26d57caec7bc85e6d6a10f920e5e4d3
   PatternCharacters.RegularTree.Branch.size_upper [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.derived_inside [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.revives [Classical.choice, Quot.sound, propext]
+BqSeparate.lean  SHA-256 c90740cac7733818e793926d26e01e6dad6ae4a48fc6dcd929139b97cd42ad87
+  BranchCode.mute_bracket [Quot.sound, propext]
+  BranchCode.available_bracket [Quot.sound, propext]
+  BranchCode.Rich.bracket [Classical.choice, Quot.sound, propext]
+  BranchCode.Rich.combine [Classical.choice, Quot.sound, propext]
+  BranchCode.Rich.mono [Classical.choice, Quot.sound, propext]
+  BranchCode.balanced [Classical.choice, Quot.sound, propext]
+  BranchCode.simultaneous [Classical.choice, Quot.sound, propext]
+  BranchCode.derived_isolation [Classical.choice, Quot.sound, propext]
+BqSlice.lean  SHA-256 0a62fc21e70f8e673355a6e9779a67132e6d4e658ce1929e9404ce508f44db5a
+  BranchCode.ln_inj [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_full [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_pi [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_region [Classical.choice, Quot.sound, propext]
+  BranchCode.bits_two [Classical.choice, Quot.sound, propext]
+  BranchCode.loss_slice [Classical.choice, Quot.sound, propext]
+BqSparse.lean  SHA-256 82f5b373cf8a16ebfd4ede81b6c84704e71081e30f0d9acc1c8fdbffd7bcb1c9
+  BranchCode.single_gate [Classical.choice, Quot.sound, propext]
+  BranchCode.constant_gate [Classical.choice, Quot.sound, propext]
+  BranchCode.many_off [Classical.choice, Quot.sound, propext]
+  BranchCode.sparse [Classical.choice, Quot.sound, propext]
+  BranchCode.detect [Classical.choice, Quot.sound, propext]
 BqSpread.lean  SHA-256 f59c07d259c500dfd49ea7e69a5c2d58c1f92e4299ac88670f9d8c7e9ccaad9c
   PatternCharacters.RegularTree.Branch.parts [Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.derived_closed_le [Classical.choice, Quot.sound, propext]
@@ -265,6 +397,14 @@ BqSpread.lean  SHA-256 f59c07d259c500dfd49ea7e69a5c2d58c1f92e4299ac88670f9d8c7e9
   PatternCharacters.RegularTree.Branch.install_in [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.diag_agree [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.install_conducts [Classical.choice, Quot.sound, propext]
+BqSubnormal.lean  SHA-256 41c76f479d359dd2520aec7940b45d90cad9010116e7916e3b81c0c5c71926de
+  BranchCode.by_steps [Classical.choice, Quot.sound, propext]
+  BranchCode.deep_of_big [Classical.choice, Quot.sound, propext]
+  BranchCode.support_formula [Classical.choice, Quot.sound, propext]
+  BranchCode.UniformAt.strong [Classical.choice, Quot.sound, propext]
+  BranchCode.support_subnormal [Classical.choice, Quot.sound, propext]
+BqSum.lean  SHA-256 86fc96f162f2d1b5fde7240a1dab6c36a7d08e284a4eb06cfc4535389cac8348
+  BranchCode.sum_parts [Classical.choice, Quot.sound, propext]
 BqSystem.lean  SHA-256 6d2a11862690869cac7bee5424a66e91f3c6e380ce7256d05b1cf30759811f52
   PatternCharacters.RegularTree.Branch.der_le [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.stable_self [Quot.sound, propext]
@@ -301,6 +441,18 @@ BqTilt.lean  SHA-256 e0c2a16b65c564d1ef3888f7cf9673c2fc7acce17303e1caf5681f0c4c8
   PatternCharacters.RegularTree.Branch.at_full [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.at_single [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.comm_level [Classical.choice, Quot.sound, propext]
+BqTriangle.lean  SHA-256 2bd690587461887d4d71ab62fa4d4c705f7d97f290daf745d8ccbc4e4b4d679a
+  BranchCode.ln_mono [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_pos [Classical.choice, Quot.sound, propext]
+  BranchCode.ab_pos [Classical.choice, Quot.sound, propext]
+  BranchCode.ln_cut [Classical.choice, Quot.sound, propext]
+  BranchCode.ab_cut [Classical.choice, Quot.sound, propext]
+  BranchCode.gap [Classical.choice, Quot.sound, propext]
+  BranchCode.ab_one [Classical.choice, Quot.sound, propext]
+  BranchCode.triangle [Classical.choice, Quot.sound, propext]
+BqUniformCut.lean  SHA-256 0a315c15b8fa8544be02672c2acaf35f210432e0f3fffde616b7c0c9eaf681b7
+  BranchCode.uniform_depth [Classical.choice, Quot.sound, propext]
+  BranchCode.uniform_depth_sat [Classical.choice, Quot.sound, propext]
 BqView.lean  SHA-256 55f750c9454b506dcd3f1e5a7aa45f7fa59687793b0519eff014fd49a848d901
   PatternCharacters.RegularTree.Branch.view_eq [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.Branch.sample_in [Classical.choice, Quot.sound, propext]
@@ -419,6 +571,93 @@ RadTree.lean  SHA-256 05d846872e9b3599bf9e1218c0cad30aedf9bebc59dbe6743ef7a0c35d
   PatternCharacters.RegularTree.section_one [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.section_mul [Classical.choice, Quot.sound, propext]
   PatternCharacters.RegularTree.unique [Classical.choice, Quot.sound, propext]
+WbCentre.lean  SHA-256 e56fda3d8df73fef3b811ac65001f00a6cc035f4f9fe7a4125bc0dbec442b7fc
+  WeakBranch.central_in_normal [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.on_orbit [Quot.sound, propext]
+  WeakBranch.Tree.cycle_at [Classical.choice, Quot.sound, propext]
+WbColour.lean  SHA-256 f8d13954c3e2d644acbbf91e22d9541b1ed98f38a74813dcb618e8c5dc4ba431
+  WeakBranch.Tree.Cycle.transport [Quot.sound, propext]
+  WeakBranch.Tree.Cycle.unique_translate [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.Cycle.colour [Classical.choice, Quot.sound, propext]
+WbCompact.lean  SHA-256 e3846cb17a50941e0ea9bd6bcf6e433d2a912b250f3adef3004c2344928ec65f
+  WeakBranch.Tree.antichain_nat [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.antichain [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.glue [Classical.choice, Quot.sound, propext]
+WbFactor.lean  SHA-256 0420bc6b16ffdf15401dcf3e38131a9c46b40ab9ae6658e9215cbb29cd2015bb
+  WeakBranch.positive_image [Classical.choice, Quot.sound, propext]
+  WeakBranch.positive_dense [Classical.choice, Quot.sound, propext]
+  WeakBranch.word_factor [Classical.choice, Quot.sound, propext]
+  WeakBranch.OpenFibres.continuous [Classical.choice, Quot.sound, propext]
+  WeakBranch.generator_ext [Classical.choice, Quot.sound, propext]
+WbFree.lean  SHA-256 ad74ddbb57911c098bd93e0fb3e62c99008ee63f1e2511ae8f43dff8d670441c
+  WeakBranch.null_generator [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.rigid_closed [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.free_basis [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.free_finite [Classical.choice, Quot.sound, propext]
+WbGraph.lean  SHA-256 217cc962922c773e76ff832528cb669b026b4866552806388dd3636042263140
+  WeakBranch.graph_injective [Classical.choice, Quot.sound, propext]
+  WeakBranch.compact_extension [Classical.choice, Quot.sound, propext]
+WbLift.lean  SHA-256 4e47a45e53168c5ce98d7fb6f84ed72ad9f2a450553a329c5b9f46f4e8debbdb
+  WeakBranch.Tree.Cycle.modify [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.Cycle.scan_word [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.lift_reading [Classical.choice, Quot.sound, propext]
+WbLocal.lean  SHA-256 45c21e10c2ffd585b2fa1402b4ca94b817897f6a4614208195a731821f108198
+  WeakBranch.Tree.local_word [propext]
+  WeakBranch.Tree.local_null [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.local_detected [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.local_closed [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.free_below [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.subnormal_free [Classical.choice, Quot.sound, propext]
+WbNormal.lean  SHA-256 106d992e48c8aa7665382a65a70fdc6cadeac7bc9804f68fa00a16617ec8ea73
+  WeakBranch.Tree.comm_mem [propext]
+  WeakBranch.Tree.comm_moves [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.normal_below [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.subnormal_below [Classical.choice, Quot.sound, propext]
+WbObserve.lean  SHA-256 3146aa2938d3436a173b07ad3a06c12fa14e518da0e5dce349a06a422db959ad
+  WeakBranch.observe_eq [Quot.sound, propext]
+  WeakBranch.Tree.point_open [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.observation_open [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.extend_unique [Classical.choice, Quot.sound, propext]
+WbPacket.lean  SHA-256 def1e1d94f251fee34c2c34d07f4e344b6edbc69f061eec22c06355d35208365
+  WeakBranch.Tree.word_transport [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.packet [Classical.choice, Quot.sound, propext]
+WbReadings.lean  SHA-256 546d816ab2f36d177d848fa4f215008e0c0dea3c70b102abef30f1f49b4e5ab9
+  WeakBranch.Tree.room_double [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.read_step [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.readings [Classical.choice, Quot.sound, propext]
+WbResidual.lean  SHA-256 e08406ca281765cb6858e66f206ea62fe32bce7a630783dedf515256046ee283
+  WeakBranch.Tree.orbit_open [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.residual [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.null_at_one [Classical.choice, Quot.sound, propext]
+WbRotation.lean  SHA-256 4e84fb83c1fd061409282ed0d3b2258aa9ee90a3aa972bc3bc6138a23a7997a4
+  WeakBranch.Sparse.Cover.down_run [Quot.sound, propext]
+  WeakBranch.Sparse.Cover.single_site [Classical.choice, Quot.sound, propext]
+  WeakBranch.Sparse.Cover.switched [Quot.sound, propext]
+  WeakBranch.Sparse.Cover.local_scan [Quot.sound, propext]
+WbSparse.lean  SHA-256 64704f6998c1ecdddbf8e3037f39620c6030b03586c6626eda0e3ae4f6be4278
+  WeakBranch.Sparse.Readable.equal [Quot.sound, propext]
+  WeakBranch.Sparse.Next.read [Classical.choice, Quot.sound, propext]
+  WeakBranch.Sparse.Next.scan [Classical.choice, Quot.sound, propext]
+  WeakBranch.Sparse.Tower.counts [Classical.choice, Quot.sound, propext]
+  WeakBranch.Sparse.Tower.marked [Classical.choice, Quot.sound, propext]
+WbTree.lean  SHA-256 01ca85a4a40a56bb603f4a4052afaf2fd2da749eb08f01f32b9c597c7168c08d
+  WeakBranch.Tree.translate_eq [propext]
+  WeakBranch.Tree.rigid_fix [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.conjugate [propext]
+  WeakBranch.Tree.split_at [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.patch_strong [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.patch [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.word_local [Classical.choice, Quot.sound, propext]
+WbUniversal.lean  SHA-256 063cca6b060304b98ce954fc4c581e63bb1facf2174987bc4414454665fa5355
+  WeakBranch.Tree.simultaneous [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.universal [Classical.choice, Quot.sound, propext]
+  WeakBranch.Tree.universal_finite [Classical.choice, Quot.sound, propext]
+WbWords.lean  SHA-256 eaab3ceb483544260edea9d39099c495254d053cb3af7ff5cfc89b4205d4c081
+  WeakBranch.scan_sum [Classical.choice, Quot.sound, propext]
+  WeakBranch.good_of_invariant [Classical.choice, Quot.sound, propext]
+  WeakBranch.all_good [Classical.choice, Quot.sound, propext]
+  WeakBranch.support_separation [Classical.choice, Quot.sound, propext]
+  WeakBranch.finite_p_separation [Classical.choice, Quot.sound, propext]
 
-43 local modules passed.
+88 local modules passed.
 Exit status 0.

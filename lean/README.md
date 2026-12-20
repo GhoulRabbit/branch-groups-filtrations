@@ -1,32 +1,46 @@
-# Simultaneous index estimates for every finite continuous quotient
+# Local freeness for branch pro-p groups and estimates in finite quotients
 
-Use the namespace `PatternCharacters.RegularTree.Branch`. The alphabet is any finite type X of cardinality d at least two. Automorphisms act on words of **all** finite lengths. The ten Rad modules are shared with [Stabilizer characters of groups of finite type](https://ghoulrabbit.github.io/finite-type-stabilizer-abelianizations/). The full proof is included here.
+Version 3.0 of [Free pro-p subgroups of branch groups and uniform Hausdorff spectra](../paper.pdf). The theorem on weak branching is independent of the estimates in the Bq and Rad files.
 
-## Conclusions and inputs
+## The local theorem
 
-* [BqAllKernels.lean](BqAllKernels.lean) proves `uniform_dimension`. For a regular branch action and a topological generating tuple of K of length r it gives C > 0 and 0 < η < 1. For every real α in the closed unit interval it gives one tuple of r+1 elements. Its closed span H lies in K. Every open normal kernel N satisfies the lower bound αB − CB^(1−η) for the closed derived group of H and the upper bound αB + CB^(1−η) for H, where B = log [G:N]. The length for U is log [U:U∩N]. This includes N = G and both endpoints.
-* [BqLimits.lean](BqLimits.lean) proves `index_growth` and `question_five`. For every decreasing separating sequence of open normal kernels, both relative logarithmic sizes converge to α with the **same** tuple. `from_quotients` also handles arbitrary sequences for which indices tend to infinity.
-* [BqSystem.lean](BqSystem.lean) states `System G K c`. G is closed under agreement at every finite level, self-similar and transitive on levels. K is normal in G, contains its level-c stabilizer and admits the child copies. [BqOpen.lean](BqOpen.lean) takes the generating tuple and proves openness of the closed derived subgroup using the uniform bound on powers. [BqKernel.lean](BqKernel.lean) uses kernels stable under G and containing a level stabilizer of G.
+Start with [WbTree.lean](WbTree.lean) for the hypotheses and [WbFree.lean](WbFree.lean) for the conclusion. In a faithful action of a compact Hausdorff group on a rooted tree, assume the point conditions are closed, the orbits are finite with p-group action, and each vertex has a rigid automorphism moving a descendant. For every vertex the rigid subgroup contains a closed free pro-p subgroup with any finite or countable basis. For a countably infinite basis the elements converge to 1. [WbLocal.lean](WbLocal.lean) proves the same existence statement inside every nontrivial closed subgroup at the bottom of a finite subnormal chain.
 
-## Proof structure
+* `WeakBranch.Tree.free_finite` quantifies over all assignments of a finite set of generators in an arbitrary compact Hausdorff group separated by continuous homomorphisms to finite p-groups.
+* `WeakBranch.Tree.free_basis` treats a countable basis. The assignments in the target must converge to 1 along the cofinite filter. `FreeBasis` requires the actual closed subgroup of the given group to be residually finite p in this topological sense. Its universal property includes existence, continuity and uniqueness.
+* `WeakBranch.Tree.subnormal_free` applies this theorem after restriction to a displaced subtree. The inductive predicate `Subnormal` in [WbNormal.lean](WbNormal.lean) records the entire finite chain by conjugation conditions.
 
-* The tree action, the transport of copies and the subgroup closure arguments are built from RadTree, RadSupport, RadPattern and BqWord. The Rad modules on character obstruction tables and transfer supply the exponent used for K. A separate elementary proof of finiteness appears in the paper.
-* [BqCycles.lean](BqCycles.lean) constructs a small set meeting all cycles by omitting one suffix per old orbit. The projection, recording and packing arguments in BqProjection, BqRecord and BqPacking bound the losses in arbitrary normal quotients. No product splitting of the quotient images is assumed.
-* [BqMarker.lean](BqMarker.lean), [BqDepth.lean](BqDepth.lean) and [BqDecoder.lean](BqDecoder.lean) implement the powers-of-two shifts and the unused subtree. [BqCompress.lean](BqCompress.lean) combines the diagonal generators with one additional element. The derived subgroup fills all required descendant levels.
-* BqDigits and BqCylinders handle the digit choices and the remaining cylinder, including dimensions zero and one. The estimates culminate in BqRelative and BqAllKernels with the actual real power saving.
+The tree axioms express ancestry, orbit finiteness, the p-power period in each orbit action and nontrivial rigid action. A locally finite rooted tree with a continuous action of a pro-p group by rooted automorphisms has the structural and finite action properties. Translating the terminology of a particular concrete action to these inputs is a mathematical step. No just-infiniteness or transitivity assumption is used. Compare the statement attributed to Wilson immediately before Conjecture 8 in [Abért and Virág, p. 3](https://arxiv.org/pdf/math/0212191#page=3). Conjecture 8 itself concerns all positive-dimensional closed subgroups of the iterated wreath product.
 
-The metric interpretation of the ratio formula uses Barnea and Shalev. Reduction to a normal branching subgroup, the explicit nonsplitting example and the applications to named series are in the paper. The Python program at the repository root records finite tests of the earlier construction in version 1. The verification command below checks version 2.
+## Proof map
 
-## Reproduction
+1. WbWords proves that a finite set of scattered-subword counts over the prime field determines word values for any fixed finite p-group marking of finite support.
+2. WbCentre, WbColour, WbLift and WbReadings use central cycles in finite orbits to express each count by finitely many readings of the tree action.
+3. WbPacket and WbCompact place readings in disjoint subtrees. WbUniversal handles all finite p-group markings with one tuple.
+4. WbFactor and WbObserve pass from readings of positive words to continuous homomorphisms on the closed subgroup. WbResidual proves separation and convergence. WbGraph reduces an arbitrary compact target to its finite p-group quotients by considering the closed subgroup generated by the pairs.
+5. WbFree, WbNormal and WbLocal give the conclusions above.
 
-The toolchain is Lean 4.19.0. The Lake configuration pins mathlib to the commit for v4.19.0. From this directory, with Lean installed through elan and Python 3.10 or later, run
+## Sparse tests and dimension
+
+[WbRotation.lean](WbRotation.lean) proves the pointwise identity for changing one input of one letter in a cyclic lift. In [WbSparse.lean](WbSparse.lean), `WeakBranch.Sparse.Tower.marked` quantifies over all towers satisfying `Next`. For any finite alphabet and finite p-group marking, some common height separates the required evaluations. Each stage must provide a commuting lift and the corresponding one-input changes. The choices of periods, lifts by piecewise powers in the tree, and placement on cycles are made in Sections 8 and 9 of the paper.
+
+The 70 Bq and Rad modules address the regular branch problem.
+
+* [BqAllKernels.lean](BqAllKernels.lean) and [BqLimits.lean](BqLimits.lean) prove the quantitative estimate in Theorem 3.1 and the two ratio limits. Inputs include a regular branch system on words, a fixed level stabilizer inside K and a tuple of r generators of K. The result uses at most r+1 generators.
+* [BqSubnormal.lean](BqSubnormal.lean), theorem `BranchCode.support_subnormal`, proves the uniform limit and the filtration limits down a finite subnormal chain from a saturated subgroup. The support mass is the supremum of the moved fractions. The quantitative geometric grouping in the paper is a separate argument.
+* [BqProgram.lean](BqProgram.lean), theorem `BranchCode.every_target`, gives the digit choice under the causality, mass and slack hypotheses of `Scheme`. Section 11 supplies these hypotheses using the commutators on the selected cycles.
+* [BqErase.lean](BqErase.lean) and [BqSparse.lean](BqSparse.lean) contain auxiliary finite-group arguments about erasing coordinates and sparse detection. The test theorem for the construction in this edition is in WbSparse.
+
+The simultaneous geometric construction of the compact families, the isolation of the retained subtrees, and the realization of the prescribed normal closure are proved in the paper. The assembly of Theorems 1.2 and 7.1 is outside the formalization.
+
+## Rebuild
+
+Use Lean 4.19.0 with the mathlib revision in lakefile.toml and Python 3.10 or newer. In this directory run
 
 ```sh
 lake update
 lake exe cache get
-lake build
-lake env python verify.py
+lake env python verify.py --jobs 2 --report rebuilt.txt
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 373 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
-
+The verifier compiles source files into an empty temporary directory, treats warnings as errors, and checks each printed axiom list. The source hashes in verification.txt apply to UTF-8 files with LF line endings. A different machine may print another platform on the first line. The report covers 88 modules and 567 audited declarations. Of these, 18 modules and 69 declarations belong to the Wb family.

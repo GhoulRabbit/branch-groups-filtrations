@@ -1,0 +1,5 @@
+p=2, slots=2, through degree 3, 511 words of length at most 8, 14 nonempty subwords, 1535 observations, at most 2 changed slots, UT(4,2) matched
+p=2, slots=4, through degree 2, 2047 words of length at most 10, 6 nonempty subwords, 162 observations, at most 2 changed slots, UT(3,2) matched
+p=3, slots=3, through degree 2, 1023 words of length at most 9, 6 nonempty subwords, 266 observations, at most 2 changed slots, UT(3,3) matched
+Signed shifts matched in 160 cases. Unsigned residues disagreed in 130 cases.
+All checks passed.
