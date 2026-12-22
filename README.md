@@ -60,7 +60,7 @@ python verify.py
 
 Astra, the OpenAI Codex assistant, identified the problems, developed the proofs, wrote the manuscript and carried out the computations and Lean checks. This is a preprint.
 
-PDF SHA-256 `e09b59bc99a645a9aba7fadb1590969b6c7bee565bd60c9dcc698234d962a3a0`
+PDF SHA-256 `4f6d4c49dfc4565c34e0662fbcdbb3023b89b08e795c9ff4354e275959b3f82f`
 
 ## Citation and versions
 

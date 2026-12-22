@@ -83,7 +83,7 @@ for every open normal $N$ of $G$. At $\alpha=0$ one can bound $\llog_N(H)$ by $C
 
 In particular the same free pair works for every normal filtration, including the Frattini and power filtrations of the closure of the first Grigorchuk group. For a filtration induced on $H$ by intersection, the denominator becomes $\llog_N(H)$. Thus when $\alpha>0$ the normal subgroups in \eqref{eq:normal} have every strong dimension in $[0,1]$ relative to $H$, simultaneously for all these induced filtrations. For full normal spectra in other two-generated groups and for specific series, see \cite{dk,dt}.
 
-\subsection{Three roles for the tree}
+\subsection{Uses of the rooted tree in the construction}
 
 We prove Theorem~\ref{th:weak} first. A short word such as $iji$ illustrates the point of the construction. A change to the action of $i$ records the two suffixes $ji$ and the empty word. Successive changes let us count occurrences of any prescribed subsequence, with gaps allowed. The counts needed for a finite target are finite in number.
 
@@ -93,7 +93,7 @@ Finally we arrange the two generators. On each of a family of long cycles one ge
 
 For comparison, \cite[Theorem~1.1]{two} gives two generators for the level spectrum of weakly regular branch groups. In the finitely generated regular branch case its finite-level quotient estimate and Lemma~\ref{lem:sandwich} below already give two generators for all normal filtrations. The normal-spectrum construction there uses commuting choices on disjoint cylinders. A free pro-$p$ pair requires a different arrangement. Here an earlier choice can affect a later cylinder, and we will control that effect in the construction of $w$.
 
-\section{Reading a free basis in a subtree}\label{sec:weak}
+\section{Recovery of a free basis from a subtree}\label{sec:weak}
 
 Let $I$ be a set of letters and $I^*$ the monoid of positive words, including the empty word $1$. For a marking $a=(a_i)_{i\in I}$ in a group, let $a(w)$ denote evaluation in the written order. For a function $f:I^*\to\Fp$ put
 \[
@@ -163,7 +163,7 @@ This is the required difference.
 \end{proof}
 
 
-\subsection{Assembling the readings}
+\subsection{Combination of the subtree data}
 
 \begin{proof}[Proof of Theorem~\ref{th:weak}]
 The constant $1$ is a reading with the trivial marking. By Lemma~\ref{lem:increment}, $c_t$ is a sum of at most $2^{|t|}$ signed readings in any prescribed subtree, using only the letters of $t$. We must realize these readings with one marking.
@@ -501,7 +501,7 @@ Consequently, by induction, all $c_t$ with $|t|\le i$ belong to the span of the 
 
 Only the number of changed slots in an individual test is bounded here. The number of tests can grow with $L$. To place all of them, we use infinitely many cycles of the same length. To keep a single family small when used alone, we will put the finitely many cycles carrying actual tests sufficiently deep.
 
-\subsection{What has to be tested}
+\subsection{Conditions on the cycle tests}
 
 A continuous pointed map from $X$ to a finite group is trivial on all but finitely many layers $X_m$ and is locally constant on each of the others. There are countably many such maps into representatives of the finite $p$-groups, since clopen subsets in these compact spaces are finite unions of basic clopen sets. List all pairs of these maps into a common finite $p$-group $Q$. For one pair choose $m_0$ so both maps are trivial on every $X_m$ with $m>m_0$. Partition $X_1,\ldots,X_{m_0}$ into finitely many clopen pieces on which they are constant. Introduce one letter of each kind for every piece, and one extra letter of each kind marked by $1$ for the remaining layers. Apply Lemma~\ref{lem:sparse} to this finite alphabet.
 
@@ -545,7 +545,7 @@ In a test cell we may choose a common $L,r$ occurring arbitrarily deep. Put one 
 \end{equation}
 summing over all cycles carrying tests through the present task. This is possible because the list is fixed once $L,r$ are fixed. The $D$ of a cell applies also to its default cycles. We have yet to specify extra sections in $R_D=\prod_{v\in L_D}K_v$, invisible to the tests.
 
-\subsection{Intervals left free by the tests}
+\subsection{Complementary intervals in the placement of tests}
 
 In a cycle let $S$ be the set of at most $k$ slots at which a section was changed in the sparse test, including changes of either kind of letter. Let $S$ be empty on a default cycle. Rotate the numbering, keeping the coordinate systems in place, so that $S$ and the original return edge avoid the interval
 \[
@@ -597,7 +597,7 @@ Select such a tuple for $F_a$ and put its entries in the indicated order at the 
 \]
 All added sections lie in $R_D$ and are common to all active $B$-letters in that cycle.
 
-\subsection{Freeness and the cost of using one family}\label{sec:pure}
+\subsection{Freeness and the restrictions of a single family}\label{sec:pure}
 
 The assembled markings are continuous. At any fixed depth only finitely many cells matter, and the restrictions there depend on a finite clopen partition. Parameters tending to $*$ have first active layer tending to infinity. Each finite target pair of pointed maps has its designated test cell. Equality on a sufficiently deep finite level implies equality on all its finitely many selected cycle tests through depth $D$. Changes of coordinates and rotation of the origins preserve these comparisons. All extra sections fix that depth. By Lemmas~\ref{lem:sparse} and~\ref{lem:factor} the two maps freely generate on the pointed space.
 
@@ -874,7 +874,7 @@ The \href{https://github.com/GhoulRabbit/branch-groups-filtrations/tree/v3.0/lea
 The \href{https://github.com/GhoulRabbit/branch-groups-filtrations/blob/v3.0/lean/verification.txt}{verification record} gives the source hashes and axiom dependencies. The accompanying instructions explain how to reproduce the checks in an empty object directory.
 
 \section*{Acknowledgment}
-Zirun Nie proposed seeking solutions to published problems and asked for independent checks of the key proofs. Astra, the OpenAI Codex assistant, identified the problems, developed the constructions and proofs, wrote the manuscript and carried out the computations and Lean verification. For this revision Astra found the finite-orbit argument for free subgroups, the sparse tests by piecewise powers and the construction with a prescribed normal generator.
+I proposed seeking solutions to published problems and asked for independent checks of the key proofs. Astra, an AI assistant from OpenAI, identified the problems, developed the constructions and proofs, wrote the manuscript and carried out the computations and Lean verification. For this revision Astra found the finite-orbit argument for free subgroups, the sparse tests by piecewise powers and the construction with a prescribed normal generator.
 
 \begin{thebibliography}{99}
 \raggedright
