@@ -4,29 +4,39 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 3.0 · 20 December 
 
 [Paper page](https://ghoulrabbit.github.io/branch-groups-filtrations/) · [Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff) · [All preprints](https://ghoulrabbit.github.io/)
 
-## Does every just infinite branch pro-p group contain a nonabelian free pro-p subgroup?
+## Free pro-p subgroups of branch groups
+
+Does every just infinite branch pro-p group contain a nonabelian free pro-p subgroup?
 
 Yes. In a closed pro-p group acting faithfully on a locally finite rooted tree, suppose every vertex has a nontrivial rigid stabilizer. Then each rigid stabilizer and each nontrivial closed subnormal subgroup contains a closed free pro-p subgroup of every finite or countably infinite rank. This proves the assertion attributed to Wilson by Abért and Virág. Their Conjecture 8 asks about all positive-dimensional closed subgroups of the iterated wreath product. It is a different question.
 
-## Can a free pro-p pair realize an arbitrary strong Hausdorff dimension?
+## Prescribed dimensions of free pro-p pairs
+
+Can a free pro-p pair realize an arbitrary strong Hausdorff dimension?
 
 Let G be a topologically finitely generated regular branch pro-p group. For any 0 ≤ α ≤ 1 there is a closed free pro-p subgroup H of rank two in the branching subgroup. For every 0 ≤ β ≤ α one element of the closed derived subgroup H′ has closed normal closure W in H with dimension β in G. In every finite continuous quotient Q of G the logarithmic sizes of the images of H, H′ and W differ from α log |Q|, α log |Q| and β log |Q| by at most C(log |Q|)^(1−η). The constants are uniform. At α > 0 all relative dimensions in [0,1] thus occur for the same H and every filtration induced from G.
 
-## Is the Hausdorff spectrum of the first Grigorchuk group closure full for the Frattini and power filtrations?
+## Hausdorff spectra of the first Grigorchuk group closure
+
+Is the Hausdorff spectrum of the first Grigorchuk group closure full for the Frattini and power filtrations?
 
 Yes, with the same free pair for every normal filtration at a given dimension. The general profinite result in Theorem 3.1 gives at most r+1 generators when an open normal branching subgroup has r generators. It answers Question 5 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri.
 
 [Wilson’s question as stated by Abért and Virág, p. 3](https://arxiv.org/pdf/math/0212191#page=3) · [Question 5 and Theorem F](https://arxiv.org/pdf/2504.11948v1#page=5) · [Two generators without freeness](https://ghoulrabbit.github.io/two-generators-weakly-branch/) · [Shared character arguments](https://ghoulrabbit.github.io/finite-type-stabilizer-abelianizations/)
 
-## 每个恰无限分支 pro-p 群都含非阿贝尔自由 pro-p 闭子群吗？
+## 分支群中的自由 pro-p 闭子群
+
+每个恰无限分支 pro-p 群都含非阿贝尔自由 pro-p 闭子群吗？
 
 答案是肯定的。只要闭 pro-p 树群在每个顶点都有非平凡的刚性稳定子，每个刚性稳定子和每个非平凡闭次正规子群都含有任意有限秩或可数无穷秩的自由 pro-p 闭子群。证明从有限轨道上两次作用的差值读出指定子序列的出现次数模 p。
 
-## 第一 Grigorchuk 群闭包在 Frattini 列和幂滤过下的豪斯多夫谱是整个区间吗？
+## 第一 Grigorchuk 群闭包在两类滤过下的豪斯多夫谱
+
+第一 Grigorchuk 群闭包在 Frattini 列和幂滤过下的豪斯多夫谱是整个区间吗？
 
 对每个 α ∈ [0,1]，可选定一个秩二自由 pro-p 闭子群 H，使它在所有开正规滤过下的强豪斯多夫维数同时为 α。任给 β ∈ [0,α]，还可从 H 的闭导群中选出一个元素，使它在 H 里的闭正规闭包在环境群中的维数同时为 β。这个结论适用于所有拓扑有限生成的正则分支 pro-p 群。
 
-## In the paper
+## Main results
 
 - [Page 1 — Local freeness and subnormal subgroups](paper.pdf#page=1)
 - [Page 3 — Free pairs and one normal generator](paper.pdf#page=3)
@@ -58,7 +68,7 @@ python verify.py
 
 [Cycle checks](cycle_checks.py) · [Results](cycle_checks.txt) · [Original checks](verify.py) · [Results](verification.txt)
 
-Astra, the OpenAI Codex assistant, identified the problems, developed the proofs, wrote the manuscript and carried out the computations and Lean checks. This is a preprint.
+Astra, an AI assistant from OpenAI, identified the problems, developed the proofs, wrote the manuscript and carried out the computations and Lean checks. This is a preprint.
 
 PDF SHA-256 `4f6d4c49dfc4565c34e0662fbcdbb3023b89b08e795c9ff4354e275959b3f82f`
 
