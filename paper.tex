@@ -36,17 +36,17 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Free pro-\textit{p} subgroups of branch groups\\ and uniform Hausdorff spectra\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 3.0, 20 December 2026
+\vspace{3pt}Version 4.0, 23 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-Let $G$ be a closed pro-$p$ group of automorphisms of a locally finite rooted tree. Suppose that every vertex has a nontrivial rigid stabilizer. We prove that each rigid stabilizer and each nontrivial closed subnormal subgroup contains a closed free pro-$p$ subgroup of every finite or countably infinite rank. This proves the assertion for just infinite branch pro-$p$ groups attributed to Wilson by Abért and Virág. The proof recovers counts of scattered subwords modulo $p$ from finite tree actions. When $G$ is finitely generated and regular branch we construct a free pair of any prescribed strong dimension $\alpha\in[0,1]$. Inside the group it generates, one normal generator realizes any $\beta\in[0,\alpha]$. Both estimates hold in every finite continuous quotient $Q$ of $G$, with error $O((\log |Q|)^{1-\eta})$ in the logarithmic orders. We also give a formula for the dimension of every closed subnormal subgroup of the constructed group.
+Let $G$ be a closed pro-$p$ group of automorphisms of a locally finite rooted tree. Suppose that every vertex has a nontrivial rigid stabilizer. We prove that each rigid stabilizer and each nontrivial closed subnormal subgroup contains a closed free pro-$p$ subgroup of every finite or countably infinite rank. This proves the assertion for just infinite branch pro-$p$ groups attributed to Wilson by Abért and Virág. The proof recovers counts of scattered subwords modulo $p$ from finite tree actions. When $G$ is finitely generated and regular branch, we construct a free pair of any prescribed strong dimension $\alpha\in[0,1]$. In the group it generates a single normal generator realizes any $\beta\in[0,\alpha]$.In a finite continuous quotient of derived length $L$, both proportions of logarithmic order persist after $z$ derived steps with error $O(e^{-\delta(L-z)})$ for $0\le z\le L$. We also prove a common periodicity law for the derived series of open normal subgroups and a uniform formula for the derived lengths of their finite images.
 
 \section{Free subgroups and finite quotients}
 
 An abstract free pair in a compact group can satisfy a relation given by a limit of words. One way to see the difficulty is to try to map the pair to two chosen elements of a finite $p$-group. An abstract homomorphism exists. Continuity asks for one finite observation of the pair that detects \emph{every} failure of a word to become the identity in the target. We first construct these observations inside a single subtree, with no assumptions on the rates of branching.
 
-Throughout, $p$ is prime. For a vertex $u$ write $T_u$ for the subtree of its descendants, including $u$. The rigid stabilizer $\Rist_G(u)$ consists of the elements fixing every vertex outside $T_u$. We give the automorphism group of a rooted tree the topology of agreement on finite levels. Subgroups generated in a profinite group will be closed unless specified otherwise, and $H'$ denotes the closed derived subgroup.
+Throughout, $p$ is prime. For a vertex $u$ write $T_u$ for the subtree of its descendants, including $u$. The rigid stabilizer $\Rist_G(u)$ consists of the elements fixing every vertex outside $T_u$. We give the automorphism group of a rooted tree the topology of agreement on finite levels. Subgroups generated in a profinite group will be closed unless specified otherwise, and $H'$ denotes the closed derived subgroup. Write $U^{(0)}=U$, $U^{(z+1)}=(U^{(z)})'$ and $\operatorname{dl}(P)=\min\{z:P^{(z)}=1\}$ for a finite soluble group $P$.
 
 \Needspace{5\baselineskip}
 \begin{theorem}\label{th:weak}
@@ -69,27 +69,65 @@ For an open normal subgroup $N$ of $G$ put
 \[
  B(N)=\log[G:N],\qquad \llog_N(U)=\log[U:U\cap N].
 \]
-All logarithms are natural. A normal filtration is a descending sequence of such $N$ starting at $G$ with trivial intersection. In the metric with scale $[G:N]^{-1}$ at $N$, the Hausdorff dimension of a closed subgroup is the lower limit of $\llog_N(U)/B(N)$ along the filtration \cite[Theorem~2.4]{bs}. We say the dimension is strong if the ratio converges. Write $\langle\!\langle w\rangle\!\rangle_H$ for the closed normal closure of $w$ in $H$.
+Logarithms with no base indicated are natural. A normal filtration is a descending sequence of such $N$ starting at $G$ with trivial intersection. In the metric with scale $[G:N]^{-1}$ at $N$, the Hausdorff dimension of a closed subgroup is the lower limit of $\llog_N(U)/B(N)$ along the filtration \cite[Theorem~2.4]{bs}. We say the dimension is strong if the ratio converges. Write $\langle\!\langle w\rangle\!\rangle_H$ for the closed normal closure of $w$ in $H$.
 
 \Needspace{5\baselineskip}
 \begin{theorem}\label{th:free}
-Under the regular branch assumptions, suppose $G$ is pro-$p$. There are constants $C>0$ and $0<\eta<1$ depending only on the action and $K$ with the following property. Given $\alpha\in[0,1]$ and any integer $r\ge2$, one can choose a closed free pro-$p$ subgroup $H\le K$ of rank $r$. For every $\beta\in[0,\alpha]$ there is an element $w\in H'$ such that, writing $W=\langle\!\langle w\rangle\!\rangle_H$ and $B=B(N)$,
+Under the regular branch assumptions, suppose $G$ is pro-$p$. There are $C,\delta>0$ depending only on the action and $K$ with the following property. Given $\alpha\in[0,1]$ and an integer $r\ge2$, one can choose a closed free pro-$p$ subgroup $H\le K$ of rank $r$. For every $\beta\in[0,\alpha]$ there is a $w\in H'$ such that $W=\langle\!\langle w\rangle\!\rangle_H$ satisfies, with the same $H$,
 \begin{align}
- |\llog_N(H)-\alpha B|,\quad |\llog_N(H')-\alpha B| &\le C B^{1-\eta},\label{eq:free}\\
- |\llog_N(W)-\beta B| &\le C B^{1-\eta}\label{eq:normal}
+ \big|\llog_N(H^{(z)})-\alpha B\big| &\le C B e^{-\delta(L-z)},\label{eq:free}\\
+ \big|\llog_N(W^{(z)})-\beta B\big| &\le C B e^{-\delta(L-z)}\label{eq:normal}
 \end{align}
-for every open normal $N$ of $G$. At $\alpha=0$ one can bound $\llog_N(H)$ by $C(1+\log(1+B))^2$.
+for every open normal $N$ of $G$ and every integer $0\le z\le L$, where $B=B(N)$ and $L=\operatorname{dl}(G/N)$. At $\alpha=0$ we also have $\llog_N(H)\le C(1+\log(1+B))^2$.
+
+For $\alpha>0$ we can choose $H$ so that every nontrivial closed subnormal subgroup $V$ of $H$ has positive strong dimension in $G$ for every normal filtration. If $V$ is subnormal through $q$ normal inclusions and moves a vertex at level $m$, then
+\[
+ 0\le L-\operatorname{dl}(VN/N)\le q+C(m+1)
+\]
+uniformly in $N,V$ and the original choices of $\alpha,r$.
 \end{theorem}
 
 In particular the same free pair works for every normal filtration, including the Frattini and power filtrations of the closure of the first Grigorchuk group. For a filtration induced on $H$ by intersection, the denominator becomes $\llog_N(H)$. Thus when $\alpha>0$ the normal subgroups in \eqref{eq:normal} have every strong dimension in $[0,1]$ relative to $H$, simultaneously for all these induced filtrations. For full normal spectra in other two-generated groups and for specific series, see \cite{dk,dt}.
 
-\subsection{Uses of the rooted tree in the construction}
+The estimates allow the number of derived steps to depend on the quotient. For example, after $\lfloor 9L/10\rfloor$ steps, the image of $H$ still accounts for a fraction $\alpha+O(e^{-\delta L/10})$ of the logarithmic order of $G/N$. More generally the error in the fraction tends to zero as soon as $L-z\to\infty$. At step $L$ the image is trivial.
+
+\subsection{Derived lengths of finite images}
+
+For an open normal subgroup $U$ put
+\[
+ \kappa(U)=\max\{k:U\le\St(k)\},\qquad X(U)=\log_d(1+B(U)).
+\]
+A profinite group is prosoluble if all its finite continuous images are soluble. We now allow arbitrary profinite $G$ under the regular branch assumptions.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:period}
+There are integers $i\ge0$ and $a,b\ge1$ common to all open normal subgroups $U$ of $G$. Each $U^{(z)}$ is open and normal in $G$. If $U$ is prosoluble, then
+\begin{align}
+ \kappa(U^{(z+a)})&=\kappa(U^{(z)})+b &&(z\ge i),\label{eq:stride}\\
+ \operatorname{dl}(U_{n+b})&=\operatorname{dl}(U_n)+a &&(n>\kappa(U^{(i)})).\label{eq:stride-inv}
+\end{align}
+For every such $U$ and every open normal subgroup $N$ of $G$,
+\begin{equation}\label{eq:window}
+ \operatorname{dl}(UN/N)=\frac ab\max\{0,X(N)-X(U)\}+O(1),
+\end{equation}
+with error bounded independently of $U,N$. For the remaining $U$, the depth $\kappa(U^{(z)})$ is constant for $z\ge i$, and the series eventually stabilizes at an open perfect subgroup.
+\end{theorem}
+
+The two kernels in \eqref{eq:window} need not be comparable. For $G$ pro-$p$ and $U=G$, this gives $L=(a/b)\log_d(1+B)+O(1)$. Hence for each fixed $0<\varepsilon<1$ both errors in Theorem~\ref{th:free} are $O_\varepsilon(B^{1-\eta})$ for some $0<\eta<1$, uniformly up to $z\le(1-\varepsilon)L$. A positive target $\theta$ (either $\alpha$ or $\beta$) also forces the corresponding image to have derived length at least
+\[
+ L-O\big(1+\log(1/\theta)\big).
+\]
+Indeed substitute the derived length of that image for $z$ in its estimate.
+
+For individual branch groups much more detailed descriptions are available. See Bartholdi, Grigorchuk and Šunić \cite[Theorem~7.1]{bgs} for the first Grigorchuk group, and Petschick \cite[Theorem~1.1]{pet} for indices of derived subgroups of GGS-groups with nonconstant defining tuple on a tree of odd prime degree. Our proof uses the finite set of possible section images at the last fixed level. This gives a common recurrence without a presentation of the group or of the derived subgroups.
+
+\subsection{Finite tests and independent actions on subtrees}
 
 We prove Theorem~\ref{th:weak} first. A short word such as $iji$ illustrates the point of the construction. A change to the action of $i$ records the two suffixes $ji$ and the empty word. Successive changes let us count occurrences of any prescribed subsequence, with gaps allowed. The counts needed for a finite target are finite in number.
 
-We then separate the question of finite quotients from the choice of generators. A subgroup supported on the left half of a binary tree might be expected to account for half the logarithmic order. In an arbitrary quotient the two halves may have overlapping images, even arbitrarily late in a filtration. Sections~\ref{sec:depth}--\ref{sec:saturation} bound this overlap and transfer a level estimate to all finite quotients. The transfer also applies down a subnormal chain.
+We then separate the question of finite quotients from the choice of generators. A subgroup supported on the left half of a binary tree might be expected to account for half the logarithmic order. In an arbitrary quotient the two halves may have overlapping images, even arbitrarily late in a filtration. Sections~\ref{sec:depth}--\ref{sec:saturation} bound this overlap and transfer a level estimate to all finite quotients. An estimate along subnormal chains with a growing number of inclusions is given in Theorem~\ref{th:chain}.
 
-Finally we arrange the two generators. On each of a family of long cycles one generator advances by one place. The other acts separately at the places of the cycle. Used separately, even whole families of the two kinds of generators have dimension zero. Used together, they recover independent actions on almost all of the chosen cylinders. For freeness we have to change their actions without spoiling the recovery. The key estimate in Section~\ref{sec:testing} is that a test of degree $k$ needs changes at only $k$ places, altogether over all letters and independently of the length of the cycle. Theorem~\ref{th:joint} describes the resulting families.
+Finally we arrange the two generators. On each of a family of long cycles one generator advances by one place. The other acts separately at the places of the cycle. Used separately, even whole families of the two kinds of generators have dimension zero. Used together, they recover independent actions on almost all of the chosen cylinders. For freeness we have to change their actions without spoiling the recovery. The key estimate in Section~\ref{sec:testing} is that a test of degree $k$ needs changes at only $k$ places, altogether over all letters and independently of the length of the cycle. Theorem~\ref{th:joint} describes the resulting families. Section~\ref{sec:separate} uses the recovered actions to estimate the derived subgroups even when $z$ is close to $L$.
 
 For comparison, \cite[Theorem~1.1]{two} gives two generators for the level spectrum of weakly regular branch groups. In the finitely generated regular branch case its finite-level quotient estimate and Lemma~\ref{lem:sandwich} below already give two generators for all normal filtrations. The normal-spectrum construction there uses commuting choices on disjoint cylinders. A free pro-$p$ pair requires a different arrangement. Here an earlier choice can affect a later cylinder, and we will control that effect in the construction of $w$.
 
@@ -162,7 +200,6 @@ Replace $a_i$ by $a_i b$, keeping all other entries, to obtain $\widetilde a$. I
 This is the required difference.
 \end{proof}
 
-
 \subsection{Combination of the subtree data}
 
 \begin{proof}[Proof of Theorem~\ref{th:weak}]
@@ -179,7 +216,7 @@ The compact group $N\cap\Rist_G(x)$ acts faithfully on $T_x$ and satisfies the o
 
 \section{A bound from a generating tuple of the branching subgroup}\label{sec:old}
 
-For the rest of the paper assume the regular branch hypotheses from Section~1. The estimates through Section~\ref{sec:saturation} and in the appendix allow arbitrary profinite $G$ under these assumptions. Before imposing freeness, we record the result of the previous version and its explicit construction. It supplies a direct proof of the all-filtration assertion with a generator bound tied to $K$. We give the construction in Appendix~\ref{sec:code} and finish the estimate in Appendix~\ref{sec:end}.
+We assume the regular branch hypotheses of Section~1 throughout the rest of the paper. The estimates through Theorem~\ref{th:chain} and in the appendix allow arbitrary profinite $G$. We first give the generator bound in terms of $K$, with the construction in Appendix~\ref{sec:code} and the finite quotient estimate in Appendix~\ref{sec:end}.
 
 Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri \cite[Theorems~B and F]{fgu} established the bounded-generator spectrum result for the level filtration and for two further series of the first Grigorchuk group closure. Their Question~5 asks about other filtrations of that closure and, more generally, of finitely generated regular branch profinite groups. Their nice filtrations \cite[Definition~3.1]{fgu} have eventual direct-product splitting at each fixed level. We allow overlaps of branch images in arbitrary finite quotients and bound their size.
 
@@ -231,6 +268,60 @@ The length of $G/R_h$ is $O(d^h)$ by the containment of $\St(h+c)$ and the order
 \end{proof}
 
 The double commutator argument also shows that every nontrivial closed normal subgroup is open. Its quantitative use here is to reduce all the possible identifications in a quotient to a bounded amount of data per vertex at a single level.
+
+\subsection{Derived series of open normal subgroups}
+
+\begin{proof}[Proof of Theorem~\ref{th:period}]
+If $V$ contains $\St(n)$, then $V$ contains $R_n$ and $V'$ contains $D_n$, hence
+\begin{equation}\label{eq:advance}
+ \St(n+t)\le V'.
+\end{equation}
+This proves openness by induction. Normality follows from invariance under conjugation. Lemma~\ref{lem:sandwich} gives $X(U)=\kappa(U)+O(1)$ uniformly, including the bounded depths.
+
+Fix $U$ and set $k=\kappa(U)$. Although $U$ can impose relations between all $d^k$ coordinates, to decide whether a derived subgroup fixes a level it suffices to test each coordinate separately. For $v\in L_k$ let $P_v$ be the section image of $U$ at $v$. Since $U$ fixes $L_k$, this is the image of a continuous homomorphism. We have
+\[
+ \St(1+t)\le P_v\le G.
+\]
+In fact every element of $\St(1+t)$ belongs to $K$ and its copy at $v$ belongs to $\St(k+1+t)\le U$. Only finitely many subgroups of $G$ contain $\St(1+t)$.
+
+Put $f_U(z)=\kappa(U^{(z)})-\kappa(U)$. A continuous epimorphism of profinite groups carries a closed derived subgroup onto the closed derived subgroup of the image, by compactness. Thus
+\[
+ f_U(z)\ge m
+ \quad\Longleftrightarrow\quad
+ P_v^{(z)}\le\St(m)\quad\text{for all }v\in L_k .
+\]
+The set of distinct $P_v$ determines the entire function $f_U$. Consequently the collection of functions is finite as $U$ varies. It is closed under the transformation
+\[
+ (Tf)(z)=f(z+1)-f(1),
+ \qquad Tf_U=f_{U'} .
+\]
+Two powers $T^i$ and $T^{i+a}$ agree on this finite set for some $i\ge0$, $a\ge1$. The successive differences of $f_U$ are therefore periodic from $i$ on, and $f_U(z+a)-f_U(z)$ has a constant value $b_U\ge0$ for $z\ge i$.
+
+The depths are unbounded exactly when $U$ is prosoluble. Indeed every finite continuous quotient of $U$ factors through some $U_n$, and $U_n$ is soluble exactly when some term of the series fixes $L_n$. If $b_U=0$, monotonicity makes the depth constant from $i$ on. By Lemma~\ref{lem:sandwich} all terms then contain one fixed level stabilizer. Modulo this stabilizer the descending sequence is finite, so the series stabilizes at an open perfect subgroup.
+
+For two prosoluble open normal subgroups $U,V$, some $U^{(m)}$ is contained in $V$ since $U/(U\cap V)$ is soluble. Hence
+\[
+ \kappa(U^{(m+i+ja)})\ge \kappa(V^{(i+ja)})\qquad (j\ge0).
+\]
+Comparing the coefficients of $j$ gives $b_U\ge b_V$. Interchanging $U,V$ gives equality. Write $b$ for the common positive value, or take $b=1$ if this case never occurs. Finiteness of the functions $f_U$ gives, uniformly for all prosoluble $U$ and $z\ge0$,
+\begin{equation}\label{eq:depth-slope}
+ \kappa(U^{(z)})=\kappa(U)+(b/a)z+O(1).
+\end{equation}
+
+The least $z$ with $\kappa(U^{(z)})\ge n$ equals $\operatorname{dl}(U_n)$. For $n>\kappa(U^{(i)})$ this first index exceeds $i$. Applying \eqref{eq:stride} to that index and its predecessor proves \eqref{eq:stride-inv}. Likewise $r=\operatorname{dl}(UN/N)$ is the least index with $U^{(r)}\le N$. For $r>0$ we have
+\[
+ \kappa(U^{(r-1)})<\kappa(N)+1+t,\qquad
+ \kappa(U^{(r)})\ge\kappa(N)
+\]
+by Lemma~\ref{lem:sandwich}. Now \eqref{eq:depth-slope} and $X=\kappa+O(1)$ give \eqref{eq:window}. When $r=0$ we have $U\le N$ and $X(U)\ge X(N)$.
+\end{proof}
+
+The same calculation gives the size of each term up to a fixed multiplicative factor in the logarithmic index. For prosoluble open normal $U$,
+\begin{equation}\label{eq:phase}
+ 1+B(N)-\llog_N(U^{(z)})
+ \asymp \min\big\{1+B(N),(1+B(U))d^{bz/a}\big\}.
+\end{equation}
+Indeed the left side equals $1+B(NU^{(z)})$. The depth of a product of two open normal subgroups is the smaller of their depths. Apply Lemma~\ref{lem:sandwich} and \eqref{eq:depth-slope}.
 
 \section{Uniform control of the overlap between factors}\label{sec:defect}
 
@@ -350,41 +441,42 @@ For a saturated subgroup $H$, every closed subnormal subgroup $V$ of $H$, includ
 If $\Delta_n(H)/d^n$ and $\mu(\supp H)-\mu_n(H)$ are $O(e^{-cn})$ for some $c>0$, the ratio for $H$ has error $O(B(N)^{-\eta})$ for some $\eta>0$. The same rate assertion holds for $V\trianglelefteq H$ if its support tail $\mu(\supp V)-\mu_n(V)$ decays exponentially. Uniform hypotheses give uniform constants and exponent.
 \end{proposition}
 
-The issue with normal subgroups is that a single element may move very few vertices. Taking a separate commutator at each moved vertex would charge the defect $\Delta_n(H)$ too many times. We use a partition into sets moved off themselves whose sizes decrease fast enough.
+For a long chain, applying a square-root estimate at every inclusion would successively halve the saving in the exponent. A single element of the bottom group can instead be used at all inclusions. We also need to avoid charging the initial defect once per moved vertex. We group the vertices into sets that can be moved off themselves.
 
 \Needspace{5\baselineskip}
 \begin{lemma}\label{lem:normal}
-For $V\trianglelefteq H\le G$ closed and $0\le j\le n$ one has
-\[
- \log|V_n|\ge \mu_j(V)B_n-C\sqrt{d^n\big(\Delta_n(H)+d^j\big)} .
-\]
+Let $V=W_r\trianglelefteq\cdots\trianglelefteq W_0=H\le G$ be closed subgroups. For $z\ge0$ put $u=\kappa(K^{(r+z)})$. Uniformly for $0\le j\le n$,
+\begin{equation}\label{eq:chain-bound}
+ \log|(V^{(z)})_n|\ge \mu_j(V)B_n-C\sqrt{d^{n+u}\big(\Delta_n(H)+d^j\big)} .
+\end{equation}
 \end{lemma}
 \begin{proof}
-Partition the moved set of $V_j$ as follows. Among the remaining vertices some $x\in V$ moves at least half, by averaging over $V_j$. On the vertices it moves in this set, connect each vertex to its image whenever that image is present. This graph of maximum degree two has an independent set $T$ of at least one third of its vertices. Remove $T$. Then $xT\cap T=\varnothing$, and the procedure leaves at most $5/6$ of the remaining vertices at each step. Hence the weights $w=|T|/d^j$ satisfy $\sum_T\sqrt w=O(1)$.
+Partition the moved set of $V_j$ as follows. Among the remaining vertices some $x\in V$ moves at least half, by averaging over this image. On the vertices it moves in this set, connect each vertex to its image whenever that image is present. This graph of maximum degree two has an independent set $T$ of at least one third of its vertices. Remove $T$. Thus $xT\cap T=\varnothing$, and at most $5/6$ of the remaining vertices survive each step. The weights $w=|T|/d^j$ satisfy $\sum_T\sqrt w=O(1)$.
 
-Set $q=\Delta_n(H)+d^j$. For each $T$ we find a subgroup of $V_n$ supported under $T$ of logarithmic order at least
+Put $Q=\Delta_n(H)+d^j$. For each $T$ we find a subgroup of $(V^{(z)})_n$ supported under $T$ of logarithmic order at least
 \begin{equation}\label{eq:block}
- wB_n-C\sqrt{w d^n q}.
+ wB_n-C\sqrt{w d^{n+u} Q}.
 \end{equation}
-For $w d^n\le q$ the trivial subgroup suffices. Otherwise put
+If $w d^n\le d^u Q$, the trivial subgroup suffices since $B_n=O(d^n)$. Otherwise choose
 \[
- s=\left\lfloor\log_d\sqrt{w d^n/q}\right\rfloor .
+ s=\min\left\{n-j,\left\lfloor\log_d\sqrt{w d^{n+u}/Q}\right\rfloor\right\}.
 \]
-Then $0\le s\le n-j$. At all level-$(n-s)$ vertices under $T$ place the independent copies of $K$, and call their joint image at level $n$ $D$. It is a product of $b=w d^{n-s}$ copies of $K_s$. Since $R_{n-s}$ has logarithmic index $O(d^{n-s})$,
-\[
- \log|D|\ge wB_n-O(b).
-\]
-All level-$n$ points under $T$ lie in the moved set of $H_n$, so $A=D\cap H_n$ has $\log[D:A]\le\Delta_n(H)$ by Lemma~\ref{lem:capacity}. The element $x$ moves the support of $D$ off itself. The double commutator with $x$ and any two elements of $A$ therefore gives $A'\le V_n$.
+At all level-$(n-s)$ vertices under $T$ place independent copies of $K$ and call their joint image at level $n$ $D$. It is a product of $m=w d^{n-s}$ copies of $K_s$. Since $R_{n-s}$ has logarithmic index $O(d^{n-s})$ in $G$, taking the fraction $w$ of its factors gives $\log|D|\ge wB_n-O(m)$.
 
-Order the coordinates of $D$. Let $A_i\le K_s$ be the projection to the $i$th coordinate of the kernel in $A$ of the preceding projections. Then $\prod_i|A_i|=|A|$, and the analogous projections for $A'$ contain $A_i'$. At most $\Delta_n(H)/\log 2$ of the $A_i$ are proper. A full coordinate costs at most $\log[K:K']$ in passing to the derived group, and on every other coordinate the entire loss is $O(d^s)$. We obtain
+Let $A=D\cap H_n$. All level-$n$ points under $T$ are moved by $x$, so Lemma~\ref{lem:capacity} gives $\log[D:A]\le\Delta_n(H)$. We claim that $A^{(i)}$ lies in the image of $W_i$ for $0\le i\le r$. This holds at $i=0$. If it holds at $i<r$, take $a,b\in A^{(i)}$. The element $x$ belongs to the next group, which is normal in the current one. Consequently $[[x,a^{-1}],b]$ belongs to its image. This element equals $[a,b]$ since $x$ moves $T$ off itself. The same $x$ works at every step, so
 \[
- \log|A'|\ge wB_n-O\big(b+\Delta_n(H)d^s\big).
+ A^{(r+z)}\le (V^{(z)})_n .
 \]
-The choice of $s$ gives \eqref{eq:block}. Multiply the subgroups for disjoint $T$ and use the square-root sum bound.
+
+Order the coordinates of $D$. Let $A_i\le K_s$ be the image in coordinate $i$ of the kernel in $A$ of the preceding projections. Then $\prod_i|A_i|=|A|$. For $A^{(r+z)}$ the analogous images contain $A_i^{(r+z)}$, by taking the derived series inside each kernel first. At most $\Delta_n(H)/\log 2$ of the $A_i$ are proper. Each costs at most $\log|K_s|=O(d^s)$ if discarded. For a full coordinate the loss is at most $\log[K:K^{(r+z)}]=O(d^u)$ by Lemma~\ref{lem:sandwich} and Theorem~\ref{th:period}. Thus
+\[
+ \log|A^{(r+z)}|\ge wB_n-O\big(w d^{n+u-s}+\Delta_n(H)d^s\big).
+\]
+Without the cap $n-j$ in the definition of $s$, both errors are $O(\sqrt{w d^{n+u} Q})$. The cap only decreases the second error. When it binds, the first is $w d^{j+u}\le w d^u Q\le\sqrt{w d^{n+u}Q}$, since $w\le1$ and $d^u Q<w d^n$. This proves \eqref{eq:block}. Multiply the subgroups for the disjoint sets $T$ and use the square-root sum bound.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:transfer}]
-Put $j=\lfloor n/2\rfloor$ in Lemma~\ref{lem:normal}. Taking closures of the intermediate groups preserves the normal inclusions. If $H$ is saturated, the normalized error tends to zero, and $\mu_n(V)-\mu_j(V)\to0$. This proves saturation for $V$ and thus down a finite chain. Exponential bounds on the input defect and the support tail of $V$ give an exponential bound for $\Delta_n(V)/d^n$.
+Put $j=\lfloor n/2\rfloor$ and $r=1$, $z=0$ in Lemma~\ref{lem:normal}. Taking closures of the intermediate groups preserves the normal inclusions. If $H$ is saturated, the normalized error tends to zero, and $\mu_n(V)-\mu_j(V)\to0$. This proves saturation for $V$ and thus down a finite chain. Exponential bounds on the input defect and the support tail of $V$ give an exponential bound for $\Delta_n(V)/d^n$.
 
 It remains to pass from levels to arbitrary quotients for any saturated $V$. Use $k$ from Lemma~\ref{lem:sandwich}, $n=k+1+t$, $j=\lfloor k/2\rfloor$, and assume $k\ge 2c$ with $c$ the depth chosen in Section~\ref{sec:depth}. Let $D$ be the image at level $n$ of $R(S)$ for the moved set $S$ of $V_j$. The quotient map to $G/N$ factors through $G_n$. Both $D$ and $V_n$ act inside the moved set of $V_n$, and
 \[
@@ -398,9 +490,101 @@ Indices over their intersection can only decrease on taking images. By Lemma~\re
 Indeed the upper estimate follows by dividing the order of the product set $V_nD$ by $|D|$. Now $B_n\asymp B(N)\asymp d^k$. Theorem~\ref{th:overlap} gives the assertion, with exponential errors in $k$ becoming power savings in $B(N)$. The bounded values of $k$ are absorbed by increasing the constants.
 \end{proof}
 
+\subsection{Uniform estimates for subnormal chains}
+
+We record the estimate needed to pass from a level calculation to a finite quotient when a subgroup has shrunk but its original support remains the reference set. For $V\le G$ put $\tau_j(V)=\mu(\supp V)-\mu_j(V)$. Let $k=\kappa(N)$, $n=k+1+t$, $0\le j\le k-c$, and suppose that $Y\le V$ satisfies
+\[
+ \log|Y_n|\ge\mu_j(V)B_n-F,\qquad F\ge0.
+\]
+Write $D$ for the image at level $n$ of $R(S)$, where $S$ is the moved set of $V_j$. Both factors of $Y_n D$ are supported on the moved set of $V_n$. Therefore
+\[
+ \log|Y_nD|\le\mu_n(V)B_n,\qquad
+ \log|D|\ge\mu_j(V)B_n-O(d^j).
+\]
+Dividing by each factor in turn bounds the two indices over the intersection, and these bounds persist in $G/N$. Applying \eqref{eq:overlap} gives, with $\rho_0\in(0,1)$ as in that estimate,
+\begin{equation}\label{eq:residual}
+ \big|\llog_N(Y)-\mu(\supp V)B(N)\big|
+ \le C\big(F+d^j+d^k(\tau_j(V)+\rho_0^{k-j})\big).
+\end{equation}
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:chain}
+Fix $A>0$ and $0<\rho<1$. There are $C,\gamma>0$ and $0<\eta<1$ with the following property. Let $V$ be a closed subgroup subnormal in $H\le G$ through $r$ normal inclusions, and suppose that for every $m\ge0$
+\[
+ \Delta_m(H)\le A d^m\rho^m,\qquad \tau_m(V)\le A\rho^m .
+\]
+For every open normal $N$ with $B=B(N)\ge1$ and integer $z\ge0$ such that $r+z\le\gamma\log B$,
+\[
+ \big|\llog_N(V^{(z)})-\mu(\supp V)B\big|\le C B^{1-\eta}.
+\]
+The constants are independent of the chain. If $K$ has a nonsoluble finite continuous image, the bound holds without any restriction on $r+z$.
+\end{theorem}
+
+\begin{proof}
+Take closures along the chain, which leaves all finite images unchanged. By \eqref{eq:advance}, $u=\kappa(K^{(r+z)})\le c+(r+z)t+O(1)$, since the action at a bounded distance below any level is nontrivial in its stabilizer. Indeed place one fixed nonidentity element of $K$ there. In the last case of the theorem $u$ is bounded by Theorem~\ref{th:period}.
+
+Take $j=\lfloor k/2\rfloor$ for large $k$. By Lemma~\ref{lem:normal} we can use $Y=V^{(z)}$ in \eqref{eq:residual} with
+\[
+ F/d^k\le C'\sqrt{d^u(\rho^k+d^{-k/2})}.
+\]
+Since $\log B=k\log d+O(1)$, choosing $\gamma$ small enough makes the right side exponentially small in $k$. All remaining errors in \eqref{eq:residual}, divided by $d^k$, are exponentially small as well. This proves the assertion for large $k$. For bounded $k$ the error is at most $B$.
+\end{proof}
+
+\subsection{Independent actions and derived lengths}
+
+Assume that $G$ is pro-$p$. Fix $A>0$ and $0<\rho<1$. For $P\subseteq L_j$ write $T(P)=\bigcup_{v\in P}T_v$. We impose the following condition on a closed subgroup $H\le G$. At each level $j\ge0$ there is an $H$-invariant set $P_j\subseteq L_j$ such that
+\begin{enumerate}
+\item the image of $H$ on $T(P_j)$ contains the restriction of $\prod_{v\in P_j}K_v$ to this forest, and
+\item at most $A\rho^j d^j$ vertices of $L_j$ moved by $H$ lie outside $P_j$.
+\end{enumerate}
+The lifts of the independent copies may act on the discarded subtrees. In particular, we do not require $H$ to contain any of the groups $K_v$.
+
+\Needspace{6\baselineskip}
+\begin{theorem}\label{th:retained}
+There are an integer $s\ge1$, $C>0$ and $0<\sigma<1$, depending only on the action, $K,A,\rho$, with the following properties. Suppose $H$ satisfies the two conditions above. Let $V$ be a closed subgroup subnormal in $H$ through $r$ normal inclusions. For any open normal $N$ of $G$ write $B=B(N)$, $L=\operatorname{dl}(G/N)$.
+\begin{enumerate}
+\item For $z\ge0$ and $g=L-r-z\ge0$ set $j=\lfloor g/s\rfloor$. Then
+\begin{equation}\label{eq:remaining}
+ \big|\llog_N(V^{(z)})-\mu(\supp V)B\big|
+ \le C B\big(\sigma^j+\tau_j(V)\big).
+\end{equation}
+\item If $V$ moves a vertex of $L_m$, then
+\begin{equation}\label{eq:length-loss}
+ 0\le L-\operatorname{dl}(VN/N)\le r+C(m+1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The second estimate requires only one moved vertex. In particular no estimate for the rate of convergence of $\mu_j(V)$ is needed. This distinction matters for a subgroup that moves one cylinder early and acts on other cylinders only at much greater depths.
+
+\begin{proof}
+Put $k=\kappa(N)$, $n=k+1+t$ and $\lambda=b/a$ with the constants of Theorem~\ref{th:period}. By \eqref{eq:window} for $G$ and \eqref{eq:depth-slope} for $K$,
+\[
+ k=\lambda L+O(1),\qquad
+ u:=\kappa(K^{(r+z)})=\lambda(r+z)+O(1).
+\]
+Thus $k-u=\lambda(L-r-z)+O(1)$ uniformly.
+
+First fix any $j$ and let $S\subseteq P_j$ consist of the vertices moved by $V$. Work in the restricted action on $T(P_j)$. For $v\in S$ choose an element of $V$ moving $v$. The image of $H$ contains the copy $K_v$ on this forest. At each normal inclusion, the double commutator of the chosen element with elements of the current copy gives its derived subgroup in the next image, as in Lemma~\ref{lem:normal}. Images are closed by compactness. Thus the restricted image of $V^{(z)}$ contains
+\begin{equation}\label{eq:retained-copies}
+ \left.\left(\prod_{v\in S}(K^{(r+z)})_v\right)\right|_{T(P_j)} .
+\end{equation}
+This uses invariance of $P_j$ but imposes no condition on the actions of the lifts elsewhere.
+
+For the first assertion take an integer $s>2/\lambda$. With $j=\lfloor g/s\rfloor$ we have $k-u-j\ge\lambda g/2-O(1)$. We may assume $g$ large, since the error is always at most $B$. In particular $j\le k-c$. By the second condition $|S|d^{-j}\ge\mu_j(V)-A\rho^j$. Since $R_j$ has logarithmic index $O(d^j)$ in $G$, we have $d^j\log|K_{n-j}|\ge B_n-O(d^j)$. The loss on a single copy after $r+z$ steps is at most $B(K^{(r+z)})=O(d^u)$. Counting \eqref{eq:retained-copies} at level $n$ gives
+\[
+ \log|(V^{(z)})_n|\ge\mu_j(V)B_n-O\big(\rho^j d^n+d^{j+u}\big).
+\]
+Apply \eqref{eq:residual}. Both error terms, divided by $B\asymp d^k$, are exponentially small in $j$, as are $d^j/B$ and $\rho_0^{k-j}$. This proves \eqref{eq:remaining}.
+
+For the second assertion choose $j=i_0(m+1)$ with $i_0$ a fixed positive integer so large that $A\rho^j<d^{-m}$ for all $m$. Every descendant of a moved vertex is moved. Hence at least one of these descendants belongs to $P_j$. Put $z=\operatorname{dl}(VN/N)$, so that $V^{(z)}\le N\le\St(k)$. The copy in \eqref{eq:retained-copies} at this descendant moves a vertex at depth $j+u+1$. Consequently $k\le j+u$. The formula for $k-u$ gives \eqref{eq:length-loss}.
+\end{proof}
+
+The order of the dependence on $m$ in \eqref{eq:length-loss} is necessary. Take $H=G$, $V=\St(l)$ and $N=V$. Here $r=1$ and the image of $V$ is trivial. Placing a fixed nonidentity element of $K$ below a vertex at level $l$ gives a moved vertex at $m=l+O(1)$. Meanwhile $\operatorname{dl}(G/N)=(a/b)l+O(1)$.
+
 \section{Two families of generators}\label{sec:families}
 
-From here through Section~\ref{sec:single} we assume in addition that $G$ is pro-$p$. We construct two compact families of elements in $K$. For example, on the binary tree we can choose a family supported on the left half whose entire closed generated group has dimension zero. The second family can have the same property. By choosing one member from each we can recover dimension $1/2$ and still extend every assignment of the pair to a finite $p$-group. We describe the precise families next.
+Through Section~\ref{sec:single} we continue to assume that $G$ is pro-$p$. We construct two compact families of elements in $K$. For example, on the binary tree we can choose a family supported on the left half whose entire closed generated group has dimension zero. The second family can have the same property. By choosing one member from each we can recover dimension $1/2$ and still extend every assignment of the pair to a finite $p$-group. We describe the precise families next.
 
 \subsection{Cylinders and parameters}
 
@@ -440,7 +624,7 @@ For arbitrary $I,J$ as above put
 \]
 The following conclusions hold.
 \begin{enumerate}
-\item The estimates \eqref{eq:free} and \eqref{eq:normal} hold with $\alpha=\mu(E)$ and any $\beta\in[0,\mu(E)]$. The constants are independent of $I,J,\beta$.
+\item The estimates \eqref{eq:free} and \eqref{eq:normal} hold with $\alpha=\mu(E)$ and any $\beta\in[0,\mu(E)]$. The constants are independent of $I,J,\beta,N,z$.
 \item Every closed subnormal subgroup $V$ of $H$ satisfies
 \[
  \lim_{[G:N]\to\infty}\frac{\llog_N(V)}{B(N)}
@@ -452,6 +636,8 @@ The following conclusions hold.
 
 \begin{proof}[Deduction of Theorem~\ref{th:free}]
 For positive $\alpha$ choose one $E_x$ of mass $\alpha$ and take both kinds of generators with exactly this cell pattern, using distinct extra coordinates as needed. For $\alpha=0$ take only generators of the first kind. Finite sets of distinct parameters in a copy of $X$ can be separated by disjoint clopen neighbourhoods away from $*$. Hence all assignments of these generators to a finite $p$-group extend, giving freeness by Lemma~\ref{lem:factor}. In the zero case Lemma~\ref{lem:sandwich} gives the stated bound for all quotients.
+
+For positive $\alpha$ every generator in this choice acts trivially outside $E$, so $H=H_E$ in the notation of Section~\ref{sec:separate}. The dimension formula for $V$ becomes $\mu(\supp V)$, positive since a nonidentity element moves an entire cylinder. Theorem~\ref{th:retained}, applied using Proposition~\ref{prop:remaining}, gives the derived length bound.
 
 One may also take a countably infinite basis converging to $1$. Start with a matched pair at positive $\alpha$ and add generators of the first kind tending to the basepoint. The second list confines $E$ to the original set. At zero use the first kind alone. Any assignment of finite support on this basis extends by the same clopen separation, since the only accumulation point is $*$.
 \end{proof}
@@ -621,7 +807,7 @@ Choose one target slot and an active pair $A,B$ there, projected to $E$. For thi
 \]
 This group fixes each slot as a vertex. In any cell where both letters act, the projection of $M$ at every slot contains $R_D$. Indeed from slot $s$ read each generator position $u$ by taking the \emph{integer} shift $u-s$. In general the transport conjugates the generator by an element of $G$. The following observation accounts for the whole tuple. Write $T_s$ for the transport by $A^s$ from the numbered origin to $s$, where $0\le s<L$. The transport from $s$ to $u$ is $T_u T_s^{-1}$, and $T_u=1$ at all generator and address positions. Thus if $B$ has section $b_u$ there, then $A^{-(u-s)}BA^{u-s}$ has section $T_s b_u T_s^{-1}$ at $s$. All the generators are conjugated by the same element $T_s$, which normalizes $R_D$. Replacing the signed shift by a positive residue could introduce an extra return on only part of the tuple.
 
-\emph{Separating two slots.}
+\emph{Separation of two slots.}
 For any distinct retained competitor on which both letters act, we claim that the kernel in $M$ of the competitor projection has target image containing $R_{\lceil C_3h\rceil}$ for a fixed $C_3$. We first find in that image an element moving a prefix of depth $O(h)$ in each target $R_D$-orbit.
 
 If the lengths agree, they are in the same cell by the disjoint length ranges. At different phases there is a shift hitting $I_L$ for the target and an empty position for the competitor. Indeed two translates of the interval of length $m$ leave $\min(m,\delta)$ target positions outside the other interval, where $\delta$ is circular distance between the phases. The competitor has at most $e_a=O(a+r_0+1)$ extra positions, much fewer than $m$. For $\delta\le e_a$ one uses the appropriate endpoint of $I_L$, since the adjacent exterior positions are empty on both sides. The main section, even after transport, has the required effect because $G$ permutes the $R_D$-orbits.
@@ -638,10 +824,10 @@ using $m/L\le 1/R$, $m/m'\le1/2$ and $e_a/m$ uniformly small. In either directio
 
 Now suppose both length and phase agree. Transport the two coordinates back to their respective origins by $T_s^{-1}$. The signed shifts give the diagonal copy of $R_D$ on these two slots, and the address position gives the two address elements. Both lie in $R_D$. Use the diagonal to cancel the second entry. The first is the quotient of the two addresses, which has the required witnesses. Transporting back preserves the assertion.
 
-\emph{From a witness to a whole product.}
+\emph{Rigid copies in the kernel image.}
 The target image of the kernel is normal in the target image of $M$, so is normalized by $R_D$. Increase the witness depth to a common $q_0=O(h)$ at least $D+h_*$. In each orbit take a moved vertex $v$ at that depth. Double commutation with two elements of $K_v\le R_D$ gives $(K')_v$ in the kernel image. Conjugation by $R_D$ gives these copies throughout the orbit, by transitivity on its prefixes and normality of $K'$ in $G$. The kernel image thus contains $R_{q_0+t}$. All images in this argument are compact, so passage to closed generated groups is legitimate.
 
-\emph{Eliminating every competitor.}
+\emph{Simultaneous separation on the retained subtrees.}
 There are at most $d^{\lfloor C_1h\rfloor}$ retained slots. Combine their kernel conditions in a balanced binary tree, replacing two groups by the closed group generated by their mutual commutators. At every combination the previous zero coordinates remain zero. If the two target images contain $R_l$, the next contains $R_{l+t}$. The number of combinations along any path is $O(h)$. If there is no competitor start with $M$ itself. Finally take the derived group once more. This kills the projections on all cells where only one of the chosen two letters acts, since there $M$ is cyclic or trivial. The target still contains $R_l$ for some $l=O(h)$ and the resulting elements belong to $H_E'$.
 
 Repeat for every target, choosing the pair anew. Increase each resulting relative depth to reach a common absolute depth $\lceil C_2h\rceil$. Multiplying the isolated images on the finite list of retained subtrees proves the assertion.
@@ -663,15 +849,25 @@ Take $h=\lfloor n/(2C_2)\rfloor$, $l=\lceil C_2h\rceil$. The retained slots cove
 For the upper bound, Lemma~\ref{lem:capacity} gives $\log|V_n|\le\mu_n(V)B_n\le\mu(E)B_n$. The claimed conclusions follow by subtraction.
 \end{proof}
 
+\Needspace{10\baselineskip}
+\subsection{Restriction to the active cells}
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:remaining}
+The group $H_E$ satisfies both conditions of Theorem~\ref{th:retained}, with $A,\rho$ independent of the lists.
+\end{proposition}
+\begin{proof}
+For large $j$ put $h=\lfloor j/C_2\rfloor$ and $l=\lceil C_2h\rceil\le j$. Let $P_j$ consist of all descendants at level $j$ of the slots retained in Proposition~\ref{prop:independent}. The set is invariant since whole cycles were retained. In the restricted action the independent copies at depth $l$ contain the required copies at depth $j$, by the branch inclusion. Every cylinder moved by $H_E$ is contained in $E$, and the omitted part of $E$ has measure $O(e^{-c_1h})$. This gives the second condition. For bounded $j$ take $P_j$ empty and increase $A$.
+\end{proof}
+
 \begin{proof}[The subnormal assertion and estimate \eqref{eq:free}]
-For $V\le H$ write $V_E$ for its projection to $E$. If $V$ is closed and subnormal in $H$, then $V_E$ is closed and subnormal in $H_E$, and
-$\supp V_E=E\cap\supp V$. Proposition~\ref{prop:transfer} applies to $V_E$ by Corollary~\ref{cor:active}. For $V=H,H'$ the projections are $H_E,H_E'$ and the estimates have a power saving.
+For $V\le H$ write $V_E$ for its projection to $E$. If $V$ is closed and subnormal in $H$, then $V_E$ is closed and subnormal in $H_E$, and $\supp V_E=E\cap\supp V$. Proposition~\ref{prop:transfer} applies to $V_E$ by Corollary~\ref{cor:active}. For $V=H^{(z)}$ we have $V_E=H_E^{(z)}$. By Proposition~\ref{prop:remaining}, Theorem~\ref{th:retained} applies to $H_E$ with $r=0$. Its support tail decays exponentially by Corollary~\ref{cor:active}. This gives \eqref{eq:free} for the projection, after decreasing $\delta$ if necessary.
 
 If $D_0$ denotes the complementary projection of $H$, then $V\subseteq V_E D_0$ and $V_E\subseteq V D_0$. Thus the difference of their logarithmic orders in any quotient is at most $\llog_N(D_0)$. By Lemma~\ref{lem:sandwich} and the first paragraph of this section,
 \[
  \llog_N(D_0)=O\big((1+\log(1+B(N)))^2\big).
 \]
-This proves the assertions for $V$ itself, taking the trivial quotient separately.
+For $B>0$ this is $O(Be^{-\delta L})$ on decreasing $\delta$ once more, since $L=(a/b)\log_d(1+B)+O(1)$ and $B\ge\log 2$. This proves the assertions for $V$ itself. The trivial quotient gives zero on both sides.
 \end{proof}
 
 \section{One normal generator}\label{sec:single}
@@ -737,7 +933,7 @@ where $c_a=0$ on an ordinary cell. Since $M_+-T_+\ge u$, these intervals overlap
 
 Start with $\beta\in(0,\mu(E)]$. If it is below the test weight, use zeros until the test weight first drops to at most $\beta$. All these zeros contribute nothing because the preceding product is trivial. At the crossing the remaining total weight is at least the previous test weight, by the same ordinary-weight bound. The interval argument now applies indefinitely. The remaining weight tends to zero, so the resulting support mass is precisely $\beta$. At $\beta=0$ take all zeros.
 
-Finally $W$ equals its own projection to $E$, so $W\le H_E$. Conjugation on this product factors through $H_E$, making $W$ normal there. Apply Proposition~\ref{prop:transfer} to $H_E$ and $W$, using Corollary~\ref{cor:active} and \eqref{eq:tailsingle}. This proves \eqref{eq:normal} with uniform constants, and completes Theorem~\ref{th:joint}.
+Finally $W$ equals its projection to $E$, so $W\le H_E$. Conjugation on this product factors through $H_E$, making $W$ normal there. Apply Theorem~\ref{th:retained} and Proposition~\ref{prop:remaining} with $r=1$, using \eqref{eq:tailsingle}. For $z<L$ the loss of one step in the exponent is absorbed into the constant. For $z=L$ use the trivial bound $B$. This proves \eqref{eq:normal} uniformly and completes Theorem~\ref{th:joint}.
 
 \appendix
 
@@ -764,7 +960,7 @@ such that for every $x\in X$ and every $j\ge C_2(|x|+1)$, $H'$ contains $(K')_v$
 \begin{proof}
 The number of $K$-orbits on $L_j$ is nondecreasing in $j$ and bounded by $[G:K]$. Choose $h_0$ after which it is constant. For every $w\in L_{h_0}$ its stabilizer in $K$ is transitive on the descendants of $w$ at each fixed depth. Indeed the map from deeper $K$-orbits to level-$h_0$ orbits is bijective. A group element carrying one descendant to another below the same $w$ fixes $w$.
 
-\emph{Separating generator pairs.}
+\emph{Separation of pairs of generators.}
 Write $f_0,\ldots,f_{r-1}$ for the given generators of $K$. Choose $g,z,a$ by Lemma~\ref{lem:orbit} so that $z$ has period at least $2^{r+1}$. Set $b_i=2^i$ and put
 \[
  P=\prod_{i=0}^{r-1}g^{b_i}\iota_z(f_i)g^{-b_i}\in K .
@@ -775,7 +971,7 @@ The factors have disjoint supports below the vertices $g^{b_i}(z)$. In particula
 \end{equation}
 Indeed all the exponents $b_s$ and $b_s+e$ lie strictly between zero and the period of $z$. A coincidence $b_t=b_s+e$ requires $b_t-b_s=2^i-2^j$. The highest power of two dividing the difference determines $s=j$, and then $t=i$. At the unique common site both copies have been conjugated by the very same element $g^{b_i}$, so even their conjugating sections agree.
 
-\emph{Separating subtrees.}
+\emph{Separation of subtrees.}
 Assign distinct integers $p(x)\ge0$ by numbering each depth's vertices from $0$ and adding $d|x|$. Thus $p(x)+1\le d(|x|+1)$. In the following formulas $z^p$ denotes a word made by concatenating $p$ copies of $z$, with $z^0$ empty. For $k\in K$ put $\Delta(k)=\prod_{x\in X}\iota_x(k)$. Define
 \[
  B_*=\prod_{x\in X}\ \prod_{w\in L_{h_0}}
@@ -801,7 +997,7 @@ Equality $q=p$ forces $x'=x$. Conjugating $U$ by $\Delta(\iota_{w z^p}(g^{-b_i})
 \]
 Inversion supplies the reversed pairs. No pair is needed for identical indices.
 
-\emph{Filling the level.}
+\emph{Derived subgroups at a common depth.}
 Conjugate by $\Delta(\iota_{w z^{p+1}}(k))$ for arbitrary $k\in K$. The closed normal span in $K$ of the generating commutators equals $K'$, since the quotient by that span has a dense abelian subgroup. Hence $(K')_{xw z^{p+1}}\le H'$. The diagonal copies of the stabilizer of $w$ transport this inclusion to every descendant of $xw$ at the same depth. Their sections belong to $G$ and normalize $K'$. Letting $w$ vary fills the level below $x$, at depth
 \[
  |x|+h_0+a(p+1)\le (1+h_0+ad)(|x|+1).
@@ -862,24 +1058,30 @@ Passing to the commutator subgroup of each image preserves that estimate. Even a
 
 \section*{Scope of the formal proofs}
 
-The \href{https://github.com/GhoulRabbit/branch-groups-filtrations/tree/v3.0/lean}{Lean sources} include the following results.
+The \href{https://github.com/GhoulRabbit/branch-groups-filtrations/tree/v4.0/lean}{Lean sources} include the following results.
 
 \begin{itemize}
 \item \texttt{WbFree} and \texttt{WbLocal} prove the local assertion of Theorem~\ref{th:weak} and the assertion for subnormal subgroups. The input uses the ancestor relation, finite orbits with $p$-power periods, closed point conditions, faithful action of a compact Hausdorff group and nontrivial rigid action below each vertex. In the tree action the permutation group on each finite orbit is a continuous image of the pro-$p$ group. A vertex and a translate at the same depth are comparable only if equal. The conclusion includes continuous extension and uniqueness for arbitrary compact Hausdorff groups separated by continuous maps to finite $p$-groups.
 \item \texttt{WbRotation} and \texttt{WbSparse} prove the one-site identity and the test theorem for towers of finite sets equipped with the cyclic lifts used in Lemma~\ref{lem:sparse}. The realization by piecewise powers in $K$ is the argument of Section~\ref{sec:testing}.
 \item \texttt{BqAllKernels} and \texttt{BqLimits} prove Theorem~\ref{th:main} and both ratio limits for every normal filtration. The inputs include the regular branch action on words, a depth $c$ with $\St(c)\le K$ and a generating tuple for $K$. The ten \texttt{Rad} modules shared with \cite{char} give a bounded-exponent argument used in \texttt{BqOpen}.
-\item \texttt{BqSubnormal} proves the uniform limit for a finite subnormal chain under the saturation hypothesis in Proposition~\ref{prop:transfer}. The proof uses the finite-level moved fractions and their supremum. The geometric grouping in Lemma~\ref{lem:normal}, the construction of the two families, the simultaneous recovery of independent actions and the selection of a normal generator in Theorem~\ref{th:joint} are proved in the text.
+\item \texttt{BqOpenSeries} proves the depth recurrence, stabilization alternative and uniform derived length estimate of Theorem~\ref{th:period}. The condition on prosolubility is expressed by solubility of the level images in \texttt{BqLevelLengths}. Its theorem \texttt{invert\_stride} proves \eqref{eq:stride-inv}. The quotient can be given by any surjection from $U$ with kernel $U\cap N$.
+\item \texttt{BqSubnormal} proves the uniform limit in Proposition~\ref{prop:transfer}. The support mass is expressed as the supremum of the finite-level moved fractions. Theorems \texttt{chain\_saving} and \texttt{unlimited\_chains} in \texttt{BqChainSaving} and \texttt{BqStoppedSaving} prove the two assertions of Theorem~\ref{th:chain}. The formal proof treats one moved vertex at a time. The stronger intermediate square-root bound in Lemma~\ref{lem:normal} is proved in the text.
+\item \texttt{BqRemaining} and \texttt{BqLengthLoss} prove both estimates in Theorem~\ref{th:retained}. The hypothesis \texttt{Retains} specifies a lift on the selected forest for every single copy. The proof builds simultaneous lifts, allowing arbitrary behavior off the forest. It uses the soluble first-level action to bound the number of derived steps needed to fix another level.
 \end{itemize}
 
-The \href{https://github.com/GhoulRabbit/branch-groups-filtrations/blob/v3.0/lean/verification.txt}{verification record} gives the source hashes and axiom dependencies. The accompanying instructions explain how to reproduce the checks in an empty object directory.
+The construction of the two families, the recovery of independent actions in Proposition~\ref{prop:independent}, the application of the forest criterion in Proposition~\ref{prop:remaining} and the selection of a normal generator are proved in the text. Theorems~\ref{th:free} and~\ref{th:joint} have a partial formalization.
+
+The \href{https://github.com/GhoulRabbit/branch-groups-filtrations/blob/v4.0/lean/verification.txt}{verification record} gives the source hashes and axiom dependencies. The accompanying instructions explain how to reproduce the checks in an empty object directory.
 
 \section*{Acknowledgment}
-I proposed seeking solutions to published problems and asked for independent checks of the key proofs. Astra, an AI assistant from OpenAI, identified the problems, developed the constructions and proofs, wrote the manuscript and carried out the computations and Lean verification. For this revision Astra found the finite-orbit argument for free subgroups, the sparse tests by piecewise powers and the construction with a prescribed normal generator.
+I proposed seeking solutions to published problems and asked for independent checks of the key proofs. Astra, an AI assistant from OpenAI, identified the problems, developed the constructions and proofs, wrote the manuscript and carried out the computations and Lean verification. For this revision Astra developed the argument with section images, the uniform subnormal estimates and the proof in terms of the remaining derived length.
 
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192. \href{https://doi.org/10.1090/S0894-0347-04-00467-9}{doi:10.1090/S0894-0347-04-00467-9}. We use the numbering and pagination of \href{https://arxiv.org/abs/math/0212191v2}{arXiv:math/0212191v2}.
 \bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091.
+\bibitem{bgs} L. Bartholdi, R. I. Grigorchuk and Z. Šunić, Branch groups, in \emph{Handbook of Algebra}, vol.~3, North-Holland, 2003, 989--1112. \href{https://doi.org/10.1016/S1570-7954(03)80078-5}{doi:10.1016/S1570-7954(03)80078-5}. Numbering as in \href{https://arxiv.org/abs/math/0510294}{arXiv:math/0510294}.
+
 \bibitem{dk} I. de las Heras and B. Klopsch, A pro-$p$ group with full normal Hausdorff spectra, \emph{Math. Nachr.} 295 (2022), 89--102. \href{https://doi.org/10.1002/mana.202000164}{doi:10.1002/mana.202000164}.
 \bibitem{dt} I. de las Heras and A. Thillaisundaram, A pro-$2$ group with full normal Hausdorff spectra, \emph{J. Group Theory} 25 (2022), 867--885. \href{https://doi.org/10.1515/jgth-2021-0017}{doi:10.1515/jgth-2021-0017}.
 \bibitem{fa} J. Fariña-Asategui, On a question of Abért and Virág, \emph{Proc. Amer. Math. Soc.} 154 (2026), 3239--3250. \href{https://arxiv.org/abs/2505.23142}{arXiv:2505.23142}.
@@ -889,6 +1091,8 @@ I proposed seeking solutions to published problems and asked for independent che
 \bibitem{luo} Y. Luo, Remarks on the Boston unramified Fontaine--Mazur conjecture, II, \href{https://arxiv.org/abs/2601.20395}{arXiv:2601.20395}, 2026.
 \bibitem{char} Z. Nie, Stabilizer characters of groups of finite type, \href{https://ghoulrabbit.github.io/finite-type-stabilizer-abelianizations/}{preprint, version 3}, 2026.
 \bibitem{two} Z. Nie, Two generators for the Hausdorff spectrum of weakly regular branch groups, \href{https://ghoulrabbit.github.io/two-generators-weakly-branch/}{preprint, version 4}, 2026.
+\bibitem{pet} J. M. Petschick, The derived series of GGS groups, \emph{Pacific J. Math.} 343 (2026), 211--230. \href{https://doi.org/10.2140/pjm.2026.343.211}{doi:10.2140/pjm.2026.343.211}.
+
 \bibitem{radi} S. Radi, Groups of finite type: classification and structural properties, \href{https://arxiv.org/abs/2509.03927}{arXiv:2509.03927}, 2025.
 \end{thebibliography}
 \end{document}

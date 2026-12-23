@@ -1,6 +1,6 @@
 # Local freeness for branch pro-p groups and estimates in finite quotients
 
-Version 3.0 of [Free pro-p subgroups of branch groups and uniform Hausdorff spectra](../paper.pdf). The theorem on weak branching is independent of the estimates in the Bq and Rad files.
+Version 4.0 of [Free pro-p subgroups of branch groups and uniform Hausdorff spectra](../paper.pdf). The theorem on weak branching is independent of the estimates in the Bq and Rad files.
 
 ## The local theorem
 
@@ -24,14 +24,23 @@ The tree axioms express ancestry, orbit finiteness, the p-power period in each o
 
 [WbRotation.lean](WbRotation.lean) proves the pointwise identity for changing one input of one letter in a cyclic lift. In [WbSparse.lean](WbSparse.lean), `WeakBranch.Sparse.Tower.marked` quantifies over all towers satisfying `Next`. For any finite alphabet and finite p-group marking, some common height separates the required evaluations. Each stage must provide a commuting lift and the corresponding one-input changes. The choices of periods, lifts by piecewise powers in the tree, and placement on cycles are made in Sections 8 and 9 of the paper.
 
-The 70 Bq and Rad modules address the regular branch problem.
+## Open normal subgroups and derived lengths
 
-* [BqAllKernels.lean](BqAllKernels.lean) and [BqLimits.lean](BqLimits.lean) prove the quantitative estimate in Theorem 3.1 and the two ratio limits. Inputs include a regular branch system on words, a fixed level stabilizer inside K and a tuple of r generators of K. The result uses at most r+1 generators.
-* [BqSubnormal.lean](BqSubnormal.lean), theorem `BranchCode.support_subnormal`, proves the uniform limit and the filtration limits down a finite subnormal chain from a saturated subgroup. The support mass is the supremum of the moved fractions. The quantitative geometric grouping in the paper is a separate argument.
-* [BqProgram.lean](BqProgram.lean), theorem `BranchCode.every_target`, gives the digit choice under the causality, mass and slack hypotheses of `Scheme`. Section 11 supplies these hypotheses using the commutators on the selected cycles.
-* [BqErase.lean](BqErase.lean) and [BqSparse.lean](BqSparse.lean) contain auxiliary finite-group arguments about erasing coordinates and sparse detection. The test theorem for the construction in this edition is in WbSparse.
+All the names in this section belong to the namespace `BranchCode`. The general regular branch hypotheses use a finite alphabet of size at least two, `System G K c`, and a finite tuple generating K topologically. In particular the pointwise stabilizer at level c is contained in K. We use a closed commutator subgroup at each step of the derived series. In a finite image these steps give the ordinary derived series.
 
-The simultaneous geometric construction of the compact families, the isolation of the retained subtrees, and the realization of the prescribed normal closure are proved in the paper. The assembly of Theorems 1.2 and 7.1 is outside the formalization.
+* [BqDerivedAxis.lean](BqDerivedAxis.lean) proves that the successive terms of the closed derived series of an open normal subgroup are open and normal. [BqDerivedProfile.lean](BqDerivedProfile.lean) reduces the depth increments to a finite set of section data. [BqDerivedCycle.lean](BqDerivedCycle.lean) and [BqDerivedStop.lean](BqDerivedStop.lean) treat periodicity and stabilization.
+* [BqOpenSeries.lean](BqOpenSeries.lean), theorem `open_series`, gives a common starting index and period, the stabilization alternative and the uniform estimate for the derived length of UN/N in Theorem 1.3. In `OnDescending`, the length r is the first step contained in N. For any surjection from U with kernel U ∩ N, `ExactLength` asserts vanishing at r and nonvanishing at every smaller index. The variable `gauge G N` is log_d(1 + log [G:N]).
+* [BqLevelLengths.lean](BqLevelLengths.lean) identifies `Descends` with solubility of all the level images via `descends_iff`. Every continuous finite quotient factors through a level image. Theorems `reading_length` and `invert_stride` convert a depth recurrence with steps p and q into an increase of p in derived length on passing from level n to level n+q. These p and q are the integers a and b of the paper.
+
+## Estimates in arbitrary finite quotients
+
+* [BqAllKernels.lean](BqAllKernels.lean) and [BqLimits.lean](BqLimits.lean) prove Theorem 3.1 and the two limits along every normal filtration. The construction uses at most r+1 generators given r topological generators of K.
+* [BqSubnormal.lean](BqSubnormal.lean), theorem `support_subnormal`, proves the uniform limit and the filtration limits of Proposition 6.2. The support mass is the supremum of the moved fractions on finite levels.
+* [BqChainSaving.lean](BqChainSaving.lean), theorem `chain_saving`, proves the power saving in Theorem 6.4 with a growing number of normal inclusions and derived steps. [BqStoppedSaving.lean](BqStoppedSaving.lean), theorem `unlimited_chains`, removes the length restriction when K has a nonsoluble finite image. The formal estimates use a single moved vertex at a time. The stronger intermediate bound in Lemma 6.3 is proved in the paper.
+* [BqRetained.lean](BqRetained.lean) defines `Retains` by requiring lifts of the separate copies of K on an invariant forest at each level. A lift can act outside the forest. [BqForestChain.lean](BqForestChain.lean) passes these restrictions down the subnormal chain using a single element moving the chosen vertex. [BqRemaining.lean](BqRemaining.lean) and [BqLengthLoss.lean](BqLengthLoss.lean) prove the two conclusions of Theorem 6.5 in `remaining_length` and `length_loss`. Only the first-level action is required to be a p-group. The bound on the loss of derived length needs one moved vertex and no rate of support convergence.
+* [BqProgram.lean](BqProgram.lean), theorem `every_target`, gives the abstract digit selection of Section 11 under the causality, mass and slack hypotheses of `Scheme`. The paper verifies these hypotheses for the commutator construction.
+
+Theorems 1.2 and 7.1 are partially formalized. The simultaneous realization of the two compact families, the isolation of the independent copies in Proposition 10.1, their application in Proposition 10.3 and the realization of the prescribed normal closure are proved in the paper.
 
 ## Rebuild
 
@@ -43,4 +52,4 @@ lake exe cache get
 lake env python verify.py --jobs 2 --report rebuilt.txt
 ```
 
-The verifier compiles source files into an empty temporary directory, treats warnings as errors, and checks each printed axiom list. The source hashes in verification.txt apply to UTF-8 files with LF line endings. A different machine may print another platform on the first line. The report covers 88 modules and 567 audited declarations. Of these, 18 modules and 69 declarations belong to the Wb family.
+The verifier compiles source files into an empty temporary directory, treats warnings as errors, and checks each printed axiom list. The source hashes in verification.txt apply to UTF-8 files with LF line endings. A different machine may print another platform on the first line. The verifier checks 126 proof modules and [BranchChecks.lean](BranchChecks.lean), which imports all the leaves and prints the dependencies of 976 distinct declarations. These include 737 theorems. The 18 Wb modules contribute 136 declarations, the 98 Bq modules 720 and the 10 Rad modules 120. The aggregate audit permits only `propext`, `Classical.choice` and `Quot.sound`.

@@ -1,4 +1,4 @@
-"""Recompile the local Lean sources and audit the named theorems."""
+"""Recompile the local Lean sources and audit the named declarations."""
 
 import argparse
 import hashlib
@@ -31,6 +31,12 @@ def main():
                 and not any((p / (module + ".olean")).exists() for module in sources)]
     if not any((p / "Mathlib").is_dir() for p in external):
         parser.error("Run with lake env, or put the pinned mathlib build on LEAN_PATH.")
+    if "BranchChecks" not in sources:
+        raise RuntimeError("Missing BranchChecks.lean")
+    combined = sources["BranchChecks"].read_text(encoding="utf-8")
+    required = set(re.findall(r"^#print axioms\s+(\S+)", combined, re.M))
+    if not {'BranchCode.chain_saving', 'BranchCode.unlimited_chains', 'BranchCode.remaining_length', 'BranchCode.length_loss', 'WeakBranch.Tree.subnormal_free', 'BranchCode.open_series', 'BranchCode.derived_window', 'BranchCode.invert_stride', 'WeakBranch.Tree.free_finite'} <= required:
+        raise RuntimeError("The aggregate entry point is missing a required theorem")
     checked = {}
     with tempfile.TemporaryDirectory(prefix="branch_quotients-lean-") as tmp:
         environment = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [tmp, *external])))
@@ -43,12 +49,12 @@ def main():
             if proc.returncode:
                 raise RuntimeError(name + "\n" + proc.stdout)
             audits = []
-            for theorem, axioms in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", proc.stdout):
+            for theorem, axioms in re.findall(r"'([^\n]+?)' depends on axioms:\s*\[([^\]]*)\]", proc.stdout):
                 used = {a.strip() for a in axioms.split(",") if a.strip()}
                 if not used.issubset(allowed):
                     raise RuntimeError(theorem + " uses " + str(used - allowed))
                 audits.append(theorem + " [" + ", ".join(sorted(used)) + "]")
-            audits.extend(t + " []" for t in re.findall(r"'([^']+)' does not depend on any axioms", proc.stdout))
+            audits.extend(t + " []" for t in re.findall(r"'([^\n]+?)' does not depend on any axioms", proc.stdout))
             if len(audits) != len(re.findall(r"^#print axioms\s", path.read_text(encoding="utf-8"), re.M)) or not audits:
                 raise RuntimeError("Missing axiom audit for " + name + "\n" + proc.stdout)
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -70,12 +76,15 @@ def main():
                     checked[name] = future.result()
                     print("Verified " + name, flush=True)
 
+    resolved = [s.strip().split(" [")[0] for s in checked["BranchChecks"][1:]]
+    if set(resolved) != required or len(resolved) != len(required):
+        raise RuntimeError("Audit mismatch: " + str(set(resolved) ^ required))
     report = [version, "All local modules rebuilt in an empty object directory.",
               "Dependency and toolchain pins are in lakefile.toml and lean-toolchain.",
               "Compiler option: -DwarningAsError=true", ""]
     for name in sorted(checked):
         report.extend(checked[name])
-    report.extend(["", f"{len(checked)} local modules passed.", "Exit status 0."])
+    report.extend(["", f"{len(checked)} local modules passed.", f"{len(required)} distinct declarations audited.", "Exit status 0."])
     args.report.write_text("\n".join(report) + "\n", encoding="utf-8", newline="\n")
 
 
