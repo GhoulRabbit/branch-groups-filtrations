@@ -19,7 +19,7 @@ variable [Finite X] [Nonempty X]
 theorem at_dval (T : System G K c) (hd : 2 ≤ Nat.card X) (R : Kernel G H) :
     Detected H (dval H) := by
   have e := R.detected T hd
-  rw [dval,dif_pos e]
+  rw [dval,dite_eq_left e]
   exact e.choose_spec
 
 theorem at_track (T : System G K c) (hd : 2 ≤ Nat.card X)

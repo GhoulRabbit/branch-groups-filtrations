@@ -24,7 +24,7 @@ theorem many_off [IsNilpotent P] (h : 2 ^ nilpotencyClass P < t.card)
       by_contra! e
       exact (not_le.mpr h) ((Finset.card_le_card s).trans
         (b.trans (Nat.pow_le_pow_right (by decide : 0 < 2) e.le)))
-    rw [lowerCentralSeries_eq_bot_iff_nilpotencyClass_le.mpr q,Subgroup.mem_bot] at c
+    rw [Subgroup.lowerCentralSeries_eq_bot_iff_nilpotencyClass_le.mpr q,Subgroup.mem_bot] at c
     change gate u x ∈ (⊥ : Subgroup (Finset I → P))
     rw [Subgroup.mem_bot,c]
     funext v
@@ -54,9 +54,9 @@ theorem sparse [IsNilpotent P] (hf : f ∈ gates P ∅) (hs : f s ≠ 1) :
 
 theorem detect [Finite P] {p : ℕ} [Fact (Nat.Prime p)] (a : IsPGroup p P)
     (hf : f ∈ gates P ∅)
-    (clear : ∀ u ⊆ s, u.card ≤ 2 ^ @nilpotencyClass P _ a.isNilpotent → f u = 1) :
+    (clear : ∀ u ⊆ s, u.card ≤ 2 ^ nilpotencyClass P → f u = 1) :
     f s = 1 := by
-  letI := a.isNilpotent
+  let := a.isNilpotent
   by_contra h
   obtain ⟨u,e,b,v⟩ := sparse hf h
   exact v (clear u e b)

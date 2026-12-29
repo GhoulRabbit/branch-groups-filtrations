@@ -53,7 +53,7 @@ theorem cut_precise (T : System G K c) (hd : 2 ≤ Nat.card X)
   intro k hk N R q
   have r := cut_cost T hd dt hb move H R q (by omega) (j := j) (a := a) (by omega)
   have e := mul_le_mul_of_nonneg_right small (mass_ge R le_rfl)
-  exact ⟨(sub_le_sub_left e _).trans r.1,r.2.trans (add_le_add_left e _)⟩
+  exact ⟨(sub_le_sub_left e _).trans r.1,r.2.trans (add_le_add_right e _)⟩
 
 end BranchCode
 end

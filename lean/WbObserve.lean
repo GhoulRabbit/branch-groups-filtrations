@@ -25,7 +25,7 @@ include T closed
 
 theorem point_open (x : V) (g : G) : IsOpen {h : G | h • x = g • x} := by
   classical
-  haveI : Finite (orbit G x) := T.finite _
+  have : Finite (orbit G x) := T.finite _
   have e : {h : G | h • x = g • x} =
       ⋂ t : orbit G x, ⋂ (_ : t.val ≠ g • x), {h : G | h • x = t.val}ᶜ := by
     ext h
@@ -42,7 +42,7 @@ theorem point_open (x : V) (g : G) : IsOpen {h : G | h • x = g • x} := by
 
 theorem observation_open (s : Finset V) : OpenFibres (observe G s) := by
   intro g
-  haveI (x : ↥s) : Finite (orbit G x.val) := T.finite _
+  have (x : ↥s) : Finite (orbit G x.val) := T.finite _
   have e : {h : G | observe G s h = observe G s g} =
       ⋂ x : ↥s, ⋂ t : orbit G x.val, {h : G | h • t.val = g • t.val} := by
     ext h
@@ -64,7 +64,7 @@ variable [IsTopologicalGroup G]
 theorem extend {a : I → G} {b : I → Q} (h : Detected V a b) :
     ∃ f : generated a →* Q, OpenFibres f ∧ ∀ i, f (generator a i) = b i := by
   obtain ⟨s, hs⟩ := h
-  haveI (x : ↥s) : Finite (orbit G x.val) := T.finite _
+  have (x : ↥s) : Finite (orbit G x.val) := T.finite _
   apply word_factor a b (observe G s) (T.observation_open closed _)
   exact fun u v e => hs u v (observe_eq e)
 

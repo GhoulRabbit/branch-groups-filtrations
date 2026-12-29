@@ -1,7 +1,7 @@
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.Data.Finset.Card
 noncomputable section
-open scoped Classical
+open scoped Classical commutatorElement
 open Group
 namespace BranchCode
 
@@ -23,7 +23,7 @@ theorem gate_comm (a b : Finset I) (x y : P) :
 
 def atoms (P : Type) [Group P] (t : Finset I) : Set (Finset I → P) :=
   {f | ∃ (a : Finset I) (x : P) (r : ℕ), t ⊆ a ∧ a.card ≤ 2^r ∧
-     x ∈ lowerCentralSeries P r ∧ f = gate a x}
+     x ∈ (⊤ : Subgroup P).lowerCentralSeries r ∧ f = gate a x}
 
 def gates (P : Type) [Group P] (t : Finset I) := Subgroup.closure (atoms P t)
 

@@ -33,7 +33,7 @@ theorem stride_control (hp : 0 < p) (h : Stride H i p q)
     q*z ≤ p*increase H z + q*(i+p) ∧
     p*increase H z ≤ q*z + p*m := by
   induction z using Nat.strong_induction_on with
-  | h z ih =>
+  | ind z ih =>
     by_cases e : z < i+p
     · have b : increase H z ≤ m := (Nat.sub_le_sub_right (u e.le) _).trans a
       exact ⟨(Nat.mul_le_mul_left q e.le).trans (Nat.le_add_left _ _),

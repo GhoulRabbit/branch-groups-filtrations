@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 4.0 · 23 December 
 
 [Paper page](https://ghoulrabbit.github.io/branch-groups-filtrations/) · [Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Citation file](CITATION.cff) · [All preprints](https://ghoulrabbit.github.io/)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/branch-groups-filtrations/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/branch-groups-filtrations/tree/d17ef85a39920cc19ef46e987b3e4a1471c635b1). The manuscript remains at version 4.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Free pro-p subgroups of branch groups
 
 Does every just infinite branch pro-p group contain a nonabelian free pro-p subgroup?
@@ -63,9 +65,9 @@ Yes, with the same free pair for every normal filtration at a given dimension. T
 
 ## Proofs and reproduction
 
-Lean 4.19.0 checked 126 proof modules and one aggregate module. The axiom report covers 976 distinct declarations, including 737 theorems. The formal proofs cover Theorems 1.1, 1.3, 3.1, 6.4 and 6.5 and Proposition 6.2. For Theorems 1.2 and 7.1, the finite tests, the support estimates and the abstract digit selection are formalized. The construction of the generators on the tree, the recovery of independent actions and the geometric realization of the normal closure are proved in the paper.
+Lean 4.37.1 checked 126 proof modules and one aggregate module. The axiom report covers 976 distinct declarations, including 737 theorems. The formal proofs cover Theorems 1.1, 1.3, 3.1, 6.4 and 6.5 and Proposition 6.2. For Theorems 1.2 and 7.1, the finite tests, the support estimates and the abstract digit selection are formalized. The construction of the generators on the tree, the recovery of independent actions and the geometric realization of the normal closure are proved in the paper.
 
-[Lean guide](lean/README.md) · [Universal property](lean/WbFree.lean) · [Subnormal subgroups](lean/WbLocal.lean) · [Derived series](lean/BqOpenSeries.lean) · [Level images](lean/BqLevelLengths.lean) · [All normal filtrations](lean/BqLimits.lean) · [Support formula](lean/BqSubnormal.lean) · [Chains](lean/BqChainSaving.lean) · [Unrestricted chains](lean/BqStoppedSaving.lean) · [Remaining length](lean/BqRemaining.lean) · [Length loss](lean/BqLengthLoss.lean) · [Sparse tests](lean/WbSparse.lean) · [Aggregate audit](lean/BranchChecks.lean) · [Axiom report](lean/verification.txt)
+[Lean guide](lean/README.md) · [Universal property](lean/WbFree.lean) · [Subnormal subgroups](lean/WbLocal.lean) · [Derived series](lean/BqOpenSeries.lean) · [Level images](lean/BqLevelLengths.lean) · [All normal filtrations](lean/BqLimits.lean) · [Support formula](lean/BqSubnormal.lean) · [Chains](lean/BqChainSaving.lean) · [Unrestricted chains](lean/BqStoppedSaving.lean) · [Remaining length](lean/BqRemaining.lean) · [Length loss](lean/BqLengthLoss.lean) · [Sparse tests](lean/WbSparse.lean) · [Aggregate audit](lean/BranchChecks.lean) · [Axiom report](lean/verification-4.37.1.json)
 
 The cycle checks recover all subword counts up to degree three in a binary example and degree two in two further examples. They compare the results with direct upper unitriangular matrix multiplication. In the transport check, signed shifts work in all 160 cases and using positive residues changes 130 results. The original finite checks for version 1 are also included.
 

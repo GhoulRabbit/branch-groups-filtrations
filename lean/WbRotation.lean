@@ -45,8 +45,8 @@ theorem single_site (i : I) (x : X) (c : ZMod p) (j : I) (y : Y)
   by_cases e : i = j
   · refine ⟨e.symm, ?_⟩
     by_contra hx
-    simp only [switch, if_pos e, if_neg hx, C.zero, ne_eq, not_true_eq_false] at h
-  · exact (h (if_neg e)).elim
+    simp only [switch, ite_eq_left e, ite_eq_right hx, C.zero, ne_eq, not_true_eq_false] at h
+  · exact (h (ite_eq_right e)).elim
 
 theorem switched (i : I) (x : X) (c : ZMod p) (y : Y) (w : List I) :
     run (C.switch i x c) y w =
@@ -56,8 +56,8 @@ theorem switched (i : I) (x : X) (c : ZMod p) (y : Y) (w : List I) :
   | cons j w ih =>
     rw [run, run, ih, scan]
     by_cases e : i = j
-    · rw [switch, if_pos e, C.fibre, C.down_run, C.plus, C.commute, if_pos e]
-    · rw [switch, if_neg e, C.commute, if_neg e, zero_add]
+    · rw [switch, ite_eq_left e, C.fibre, C.down_run, C.plus, C.commute, ite_eq_left e]
+    · rw [switch, ite_eq_right e, C.commute, ite_eq_right e, zero_add]
 
 theorem local_scan (i : I) (x : X) (c : ZMod p) (y : Y) :
     scan i (fun t => if run a (C.down y) t = x then c else 0) =

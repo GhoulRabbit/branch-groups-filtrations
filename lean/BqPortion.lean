@@ -5,23 +5,23 @@ open PatternCharacters PatternCharacters.RegularTree PatternCharacters.RegularTr
 namespace BranchCode
 variable {M I : Type} [Group M]
 
-theorem rel_pos [Finite M] (U V : Subgroup M) : U.relindex V ≠ 0 := by
-  unfold Subgroup.relindex
+theorem rel_pos [Finite M] (U V : Subgroup M) : U.relIndex V ≠ 0 := by
+  unfold Subgroup.relIndex
   exact Subgroup.index_ne_zero_of_finite
 
 theorem ln_rel [Finite M] (U V : Subgroup M) :
-    bits (U.relindex V) = ln V - ln (U ⊓ V) := by
-  have h := Subgroup.relindex_inf_mul_relindex ⊥ U V
-  rw [bot_inf_eq,Subgroup.relindex_bot_left,Subgroup.relindex_bot_left] at h
+    bits (U.relIndex V) = ln V - ln (U ⊓ V) := by
+  have h := Subgroup.relIndex_inf_mul_relIndex ⊥ U V
+  rw [bot_inf_eq,Subgroup.relIndex_bot_left,Subgroup.relIndex_bot_left] at h
   unfold ln
   rw [← h,bits_times Nat.card_pos.ne' (rel_pos U V)]
   ring
 
 theorem ln_pair [Finite M] {U V R : Subgroup M}
     (h : U ≤ R) (k : V ≤ R) : ln U + ln V ≤ ln (U ⊓ V) + ln R := by
-  have h1 : U.relindex V ≠ 0 := rel_pos U V
-  have q := bits_mono h1 (Subgroup.relindex_le_of_le_right k
-    (show U.relindex R ≠ 0 from rel_pos U R))
+  have h1 : U.relIndex V ≠ 0 := rel_pos U V
+  have q := bits_mono h1 (Subgroup.relIndex_le_of_le_right k
+    (show U.relIndex R ≠ 0 from rel_pos U R))
   rw [ln_rel,ln_rel,inf_of_le_left h] at q
   linarith
 
@@ -44,7 +44,7 @@ theorem part_empty (D : Subgroup (Equiv.Perm I)) : part D ∅ = ⊥ := by
   apply eq_bot_iff.mpr
   intro a ha
   apply Subgroup.mem_bot.mpr
-  exact Equiv.ext (fun i => ha.2 i (Finset.not_mem_empty _))
+  exact Equiv.ext (fun i => ha.2 i (Finset.notMem_empty _))
 
 theorem part_inter (D : Subgroup (Equiv.Perm I)) (s t : Finset I) :
     part D (s ∩ t) = part D s ⊓ part D t := by
@@ -65,8 +65,8 @@ theorem part_rotate (D : Subgroup (Equiv.Perm I)) (s : Finset I) {g : Equiv.Perm
       intro i hi
       have u : g⁻¹ i ∉ s := fun h => hi (Finset.mem_map.mpr
         ⟨_,h,g.apply_symm_apply _⟩)
-      rw [Equiv.Perm.mul_apply,Equiv.Perm.mul_apply,a.property.2 _ u,
-        Equiv.Perm.apply_inv_self]⟩
+      rw [Equiv.Perm.mul_apply,Equiv.Perm.mul_apply,a.property.2 _ u]
+      exact g.apply_symm_apply i⟩
   have inj : Function.Injective f := by
     intro a b e
     have x : g*a.val*g⁻¹ = g*b.val*g⁻¹ := congrArg Subtype.val e

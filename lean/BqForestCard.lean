@@ -20,9 +20,9 @@ theorem forest_lift (sub : S ⊆ P)
     apply layer_in
     intro v
     by_cases e : v ∈ S
-    · simp only [b,dif_pos e]
+    · simp only [b,dite_eq_left e]
       exact available v e (pre_data (f ⟨v,e⟩)).1
-    · simp only [b,dif_neg e]
+    · simp only [b,dite_eq_right e]
       change putAt v.val 1 ∈ _
       rw [map_one]
       exact Subgroup.one_mem _
@@ -32,7 +32,7 @@ theorem forest_lift (sub : S ⊆ P)
   apply Subtype.ext
   change act a (v.val.val ++ u.val) = v.val.val ++ ((f v).val u).val
   rw [← q.agrees v.val (sub v.property),layer_on]
-  simp only [b,dif_pos v.property,← (pre_data (f v)).2]
+  simp only [b,dite_eq_left v.property,← (pre_data (f v)).2]
   rfl
 
 theorem forest_count (sub : S ⊆ P)

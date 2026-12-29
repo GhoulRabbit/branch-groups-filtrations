@@ -20,15 +20,15 @@ theorem graph_injective {a : I → G} {b : I → Q} (h : FiniteExtension.{t} p a
   let c : I → G × Q := fun i => (a i, b i)
   let D := generated c
   let r := (MonoidHom.snd G Q).comp D.subtype
-  have hr : Continuous r := continuous_subtype_val.snd
+  have hr : Continuous r := continuous_subtypeVal.snd
   intro x y e
   apply Subtype.ext
   apply Prod.ext
   · rw [← he, ← he, e]
   · by_contra hn
     obtain ⟨P, iP, _, hpP, π, hπ, ne⟩ := hq x.val.2 y.val.2 hn
-    letI : TopologicalSpace P := ⊥
-    letI : DiscreteTopology P := discreteTopology_bot P
+    let : TopologicalSpace P := ⊥
+    let : DiscreteTopology P := discreteTopology_bot P
     obtain ⟨s, hs⟩ := hb _ (hπ 1) rfl
     obtain ⟨f, hf, heq⟩ := h P hpP (π ∘ b) ⟨s, fun i hi =>
       (show π (b i) = π 1 from hs i hi).trans (map_one _)⟩
@@ -50,11 +50,11 @@ theorem compact_extension {a : I → G} {b : I → Q} (h : FiniteExtension.{t} p
     ∃! f : generated a →* Q, Continuous f ∧ ∀ i, f (generator a i) = b i := by
   let c : I → G × Q := fun i => (a i, b i)
   let D := generated c
-  haveI : CompactSpace D := isCompact_iff_compactSpace.mp (generated_closed c).isCompact
+  have : CompactSpace D := isCompact_iff_compactSpace.mp (generated_closed c).isCompact
   let fst := (MonoidHom.fst G Q).comp D.subtype
   let snd := (MonoidHom.snd G Q).comp D.subtype
-  have cf : Continuous fst := continuous_subtype_val.fst
-  have cs : Continuous snd := continuous_subtype_val.snd
+  have cf : Continuous fst := continuous_subtypeVal.fst
+  have cs : Continuous snd := continuous_subtypeVal.snd
   have hle : D ≤ (generated a).comap (MonoidHom.fst G Q) :=
     generated_minimal _ ((generated_closed a).preimage continuous_fst)
       (fun i => (generator a i).property)

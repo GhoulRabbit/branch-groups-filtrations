@@ -64,7 +64,7 @@ theorem cycle_at (x : V) : ∃ (y : V) (z : G), T.Cycle x y z := by
   obtain ⟨y, g, hd, hg, hne⟩ := T.split_at x
   let H := stabilizer G x
   let K := (T.rigid x).comap H.subtype
-  letI nk : K.Normal := by
+  let nk : K.Normal := by
     constructor
     intro a ha b
     have e : (b : G) • x = x := b.property
@@ -72,9 +72,9 @@ theorem cycle_at (x : V) : ∃ (y : V) (z : G), T.Cycle x y z := by
     rw [e] at h
     exact h
   let f := toPermHom H (orbit H y)
-  haveI fo : Finite (orbit H y) := (T.finite y).subset (orbit_subgroup_subset H y)
+  have fo : Finite (orbit H y) := (T.finite y).subset (orbit_subgroup_subset H y)
   let R := K.map f.rangeRestrict
-  letI nr : R.Normal := nk.map f.rangeRestrict f.rangeRestrict_surjective
+  let nr : R.Normal := nk.map f.rangeRestrict f.rangeRestrict_surjective
   let g' : H := ⟨g, T.rigid_fix hg⟩
   let y' : orbit H y := ⟨y, mem_orbit_self _⟩
   have nr' : ∃ a ∈ R, a ≠ (1 : f.range) := by

@@ -83,7 +83,7 @@ theorem tower_cost [Finite M] [Finite P] (π : I → M →* P) (s : Finset I)
         rcases Finset.mem_insert.mp hj with rfl|u
         · exact hx.1
         · exact q _ u))
-    rw [Finset.card_insert_of_not_mem hi,Nat.cast_add,Nat.cast_one]
+    rw [Finset.card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one]
     rw [ln_cut (π i) V]
     linarith only [p,f,deficit_one r (V.map (π i))]
 
@@ -91,7 +91,7 @@ theorem slice_tower [Finite P] [Finite I] (f : (I → P) →* M) (hi : Function.
     (U : Subgroup M) {δ : ℝ} (hd : ln f.range - ln (f.range ⊓ U) ≤ δ) :
     Nat.card I * ln (tower r (⊤ : Subgroup P)) - δ * (1 + width P / bits 2) ≤
       ln (tower r (f.range ⊓ U)) := by
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite I
   let V := U.comap f
   have e : V.map f = f.range ⊓ U := by rw [Subgroup.map_comap_eq]
   have q : ln V = ln (f.range ⊓ U) := (ln_inj f hi V).symm.trans (congrArg ln e)

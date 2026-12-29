@@ -13,7 +13,7 @@ omit [Nonempty X] in
 theorem cut_size (T : System G K c) (H : Sg X) (j b s : ℕ) :
     (Nat.card (active H j) : ℝ) * ((Nat.card X:ℝ)^b * ln (picture K s)) ≤
       ln (picture (cutAt G H j) (j+(b+s))) := by
-  letI := Fintype.ofFinite (Row X j)
+  let := Fintype.ofFinite (Row X j)
   have h : ∀ i ∈ (active H j).toFinset, ∃ V ≤ picture (cutAt G H j) (j+(b+s)),
       (Nat.card X:ℝ)^b * ln (picture K s) ≤ ln V ∧
         ∀ g ∈ V, ∀ x, parent j x ≠ i → g x = x := by

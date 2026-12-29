@@ -19,7 +19,7 @@ def err (G H : Sg X) (n : ℕ) :=
 omit [Nonempty X] in
 theorem roof_iff {g : Equiv.Perm (Row X n)} :
     g ∈ roof G H n ↔ g ∈ picture G n ∧ ∀ v ∉ active H n, g v = v := by
-  letI := Fintype.ofFinite (Row X n)
+  let := Fintype.ofFinite (Row X n)
   change (_ ∧ ∀ i ∉ (active H n).toFinset, g i = i) ↔ _
   simp
 
@@ -31,7 +31,7 @@ theorem roof_inc (u : H ≤ G) (n : ℕ) : picture H n ≤ roof G H n := by
 
 theorem roof_max (T : System G K c) (H : Sg X) (n : ℕ) :
     ln (roof G H n) ≤ fraction H n * ln (picture G n) := by
-  letI := Fintype.ofFinite (Row X n)
+  let := Fintype.ofFinite (Row X n)
   have q := moved_bound (row_transitive (n := n) T)
     (show roof G H n ≤ picture G n from fun _ e => (roof_iff.mp e).1)
     (active H n).toFinset (fun _ h i hi =>

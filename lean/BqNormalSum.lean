@@ -15,7 +15,7 @@ theorem parts_together (W : Sg X) (j m : ℕ) {a : ℝ}
     (h : ∀ v ∈ active W j, ∃ V ≤ picture W (j+m),
       a ≤ ln V ∧ ∀ g ∈ V, ∀ x, parent j x ≠ v → g x = x) :
     (Nat.card (active W j) : ℝ) * a ≤ ln (picture W (j+m)) := by
-  letI := Fintype.ofFinite (Row X j)
+  let := Fintype.ofFinite (Row X j)
   have z := sum_parts (picture W (j+m)) (parent j) (active W j).toFinset
     (a := a) (fun i hi => h i (by simpa using hi))
   rw [Set.toFinset_card,← Nat.card_eq_fintype_card] at z

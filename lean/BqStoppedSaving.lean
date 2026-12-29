@@ -1,7 +1,7 @@
 import BqChainSaving
 import BqDerivedStop
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 open PatternCharacters PatternCharacters.RegularTree PatternCharacters.RegularTree.Branch
 namespace BranchCode
 
@@ -15,7 +15,7 @@ theorem fixed_branch_depth (T : System G K c) (hd : 2 ≤ Nat.card X)
     (dt : G ⊓ level X t ≤ hull ⁅K,K⁆) (no : ¬ Descends K) :
     ∃ b : ℕ, ∀ z, System G (derivedAt K z) b := by
   unfold Descends at no
-  push_neg at no
+  push Not at no
   obtain ⟨m,h⟩ := no
   refine ⟨m+t,fun z => ?_⟩
   have R : Kernel G K := ⟨T.sub,T.stable,c,T.deep⟩

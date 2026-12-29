@@ -30,13 +30,13 @@ theorem omitted (W : Sg X) (P : Set (Row X j)) :
     fraction W j - onForest W P = (Nat.card ↥(active W j \ P):ℝ)/(Nat.card X:ℝ)^j := by
   have q : (active W j ∩ P) ∪ (active W j \ P) = active W j := by
     ext
-    simp only [Set.mem_union,Set.mem_inter_iff,Set.mem_diff]
+    simp only [Set.mem_union,Set.mem_inter_iff,Set.mem_sdiff]
     tauto
   have d : Disjoint (active W j ∩ P) (active W j \ P) :=
     Set.disjoint_left.mpr fun _ h e => e.2 h.2
   have h := Set.ncard_union_eq d
   rw [q] at h
-  simp only [← Set.Nat.card_coe_set_eq] at h
+  simp only [← Nat.card_coe_set_eq] at h
   rw [fraction,onForest,← sub_div]
   congr 1
   apply sub_eq_iff_eq_add.mpr

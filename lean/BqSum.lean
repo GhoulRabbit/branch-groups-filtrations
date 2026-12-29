@@ -9,7 +9,7 @@ theorem sum_parts (D : Subgroup (Equiv.Perm P)) (ρ : P → I)
     (S : Finset I) {a : ℝ} (h : ∀ i ∈ S, ∃ V ≤ D,
       a ≤ ln V ∧ ∀ g ∈ V, ∀ x, ρ x ≠ i → g x = x) :
     S.card * a ≤ ln D := by
-  letI := Fintype.ofFinite P
+  let := Fintype.ofFinite P
   let B := fun t : Finset I => Finset.univ.filter fun x => ρ x ∈ t
   suffices S.card * a ≤ ln (part D (B S)) from this.trans (ln_mono fun _ e => e.1)
   induction S using Finset.induction_on with
@@ -39,7 +39,7 @@ theorem sum_parts (D : Subgroup (Equiv.Perm P)) (ρ : P → I)
     rw [b] at z
     have zz : ln (⊥ : Subgroup (Equiv.Perm P)) = 0 := by simp [ln,bits]
     rw [zz] at z
-    rw [Finset.card_insert_of_not_mem hi,Nat.cast_add,Nat.cast_one]
+    rw [Finset.card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one]
     linarith only [y,u,z]
 
 end BranchCode

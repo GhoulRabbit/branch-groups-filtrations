@@ -41,11 +41,11 @@ theorem packet (u : V) (w : List I) :
   have hd (j : J) (i : I) (t : V) (ht : T.below (r j) t) :
       d i • t = (g j * a j i * (g j)⁻¹) • t := by
     by_cases hi : i ∈ w
-    · rw [show d i = b i from if_pos hi]
+    · rw [show d i = b i from ite_eq_left hi]
       exact heval i j (Finset.mem_univ _) t ht
-    · rw [show d i = 1 from if_neg hi, hid j i hi, mul_one, mul_inv_cancel]
+    · rw [show d i = 1 from ite_eq_right hi, hid j i hi, mul_one, mul_inv_cancel]
   let pt (j : J) := g j • y j
-  refine ⟨d, Finset.univ.image pt, ?_, fun i hi => if_neg hi, ?_, ?_⟩
+  refine ⟨d, Finset.univ.image pt, ?_, fun i hi => ite_eq_right hi, ?_, ?_⟩
   · intro i
     unfold d
     split

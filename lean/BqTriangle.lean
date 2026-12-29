@@ -22,9 +22,9 @@ theorem ab_pos [Finite M] (V : Subgroup M) : 0 ≤ ab V := by
 
 theorem ln_cut [Finite M] [Finite P] (f : M →* P) (V : Subgroup M) :
     ln V = ln (f.ker ⊓ V) + ln (V.map f) := by
-  have h := Subgroup.relindex_inf_mul_relindex ⊥ f.ker V
-  rw [bot_inf_eq,Subgroup.relindex_bot_left,Subgroup.relindex_bot_left,
-    Subgroup.relindex_ker] at h
+  have h := Subgroup.relIndex_inf_mul_relIndex ⊥ f.ker V
+  rw [bot_inf_eq,Subgroup.relIndex_bot_left,Subgroup.relIndex_bot_left,
+    Subgroup.relIndex_ker] at h
   unfold ln
   rw [← h,bits_times Nat.card_pos.ne' Nat.card_pos.ne']
 
@@ -89,7 +89,7 @@ theorem triangle [Finite M] [Finite P] (π : I → M →* P) (s : Finset I)
         rcases Finset.mem_insert.mp hj with rfl|u
         · exact hx.1
         · exact q _ u))
-    rw [Finset.card_insert_of_not_mem hi,Nat.cast_add,Nat.cast_one]
+    rw [Finset.card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one]
     rw [ln_cut (π i) V]
     linarith only [p,f,ab_one (V.map (π i))]
 

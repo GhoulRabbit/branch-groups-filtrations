@@ -1,6 +1,6 @@
 import BqChainBudget
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 open PatternCharacters PatternCharacters.RegularTree PatternCharacters.RegularTree.Branch
 namespace BranchCode
 

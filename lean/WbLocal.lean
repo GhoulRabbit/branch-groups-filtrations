@@ -78,7 +78,7 @@ theorem local_closed (a b : T.descendants N x) :
     ext g
     exact Subtype.ext_iff
   rw [e]
-  exact (closed _ _).preimage continuous_subtype_val
+  exact (closed _ _).preimage continuous_subtypeVal
 
 variable [Fact p.Prime] [CompactSpace G] [T2Space G] [FaithfulSMul G V]
 
@@ -86,7 +86,7 @@ theorem free_below (hc : IsClosed (N : Set G)) (h : T.BranchesBelow N x)
     (I : Type*) [Countable I] :
     ∃ a : I → G, generated a ≤ N ⊓ T.rigid x ∧ FreeBasis.{v,t,u} p a := by
   have hk : IsClosed (T.localGroup N x : Set G) := hc.inter (T.rigid_closed closed x)
-  haveI : CompactSpace (T.localGroup N x) := isCompact_iff_compactSpace.mp hk.isCompact
+  have : CompactSpace (T.localGroup N x) := isCompact_iff_compactSpace.mp hk.isCompact
   obtain ⟨a, _, hn, he⟩ := universal.{t} (T.restrict h) (T.local_closed closed) I ⟨x, T.refl x⟩
   let d (i : I) : G := (a i).val
   have hf : FiniteExtension.{t} p d := fun P _ _ hp b hb =>

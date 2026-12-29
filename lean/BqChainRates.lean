@@ -30,7 +30,6 @@ theorem cut_at_le [Finite X] (hd : 2 ≤ Nat.card X) {q a : ℕ} (h : q+a ≤ n)
     _ = D^c * unitCost X * (D⁻¹)^a := by
       rw [pow_add,pow_add,inv_pow]
       field_simp
-      ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_pos.mpr pp).le hσ a)
       (by positivity)
 

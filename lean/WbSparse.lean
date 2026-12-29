@@ -50,7 +50,7 @@ variable [DecidableEq X] [Finite X] [Nonempty Y]
 theorem Next.read (h : Next p A B) {a : I → X → X} (ha : a ∈ A) (x : X)
     (f : X → ZMod p) (i : I) :
     Readable p B (scan i (fun t => f (run a x t))) := by
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   obtain ⟨C, hu, hs⟩ := h a ha
   obtain ⟨y, rfl⟩ := C.onto x
   let g (z : X) (t : List I) := if run a (C.down y) t = z then f z else 0

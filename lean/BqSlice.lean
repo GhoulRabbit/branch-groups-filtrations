@@ -15,8 +15,8 @@ theorem ln_full (P : Type) [Group P] : width P = bits (Nat.card P) := by
 
 theorem ln_pi (P I : Type) [Group P] [Finite P] [Finite I] :
     width (I → P) = (Nat.card I:ℝ) * width P := by
-  letI := Fintype.ofFinite P
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite P
+  let := Fintype.ofFinite I
   rw [ln_full,ln_full,Nat.card_eq_fintype_card,Fintype.card_fun,bits_pow,
     Nat.card_eq_fintype_card,Nat.card_eq_fintype_card]
 
@@ -31,7 +31,7 @@ theorem loss_slice (f : (I → P) →* M) (hi : Function.Injective f)
     (U : Subgroup M) {δ : ℝ} (hd : ln f.range - ln (f.range ⊓ U) ≤ δ) :
     Nat.card I * (width P - loss P) - δ * (1 + width P / bits 2) ≤
       ln ⁅f.range ⊓ U,f.range ⊓ U⁆ := by
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite I
   let V := U.comap f
   have e : V.map f = f.range ⊓ U := by
     rw [Subgroup.map_comap_eq]

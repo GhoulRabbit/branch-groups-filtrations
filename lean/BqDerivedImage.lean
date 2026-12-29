@@ -31,10 +31,10 @@ def Realizes {P : Type} [Group P] (N : Sg X) (φ : H →* P) : Prop :=
   Function.Surjective φ ∧ ∀ x : H, φ x = 1 ↔ x.val ∈ N
 
 def ExactLength (P : Type) [Group P] (r : ℕ) : Prop :=
-  derivedSeries P r = ⊥ ∧ ∀ j < r, derivedSeries P j ≠ ⊥
+  Subgroup.derivedSeries P r = ⊥ ∧ ∀ j < r, Subgroup.derivedSeries P j ≠ ⊥
 
 theorem abstract_steps {P : Type} [Group P] {φ : H →* P} (e : Realizes N φ)
-    (z : ℕ) : tower z H ≤ N ↔ derivedSeries P z = ⊥ := by
+    (z : ℕ) : tower z H ≤ N ↔ Subgroup.derivedSeries P z = ⊥ := by
   have a := tower_map H.subtype z ⊤
   rw [← MonoidHom.range_eq_map,H.range_subtype] at a
   have f := tower_map φ z ⊤

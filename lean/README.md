@@ -42,14 +42,156 @@ All the names in this section belong to the namespace `BranchCode`. The general 
 
 Theorems 1.2 and 7.1 are partially formalized. The simultaneous realization of the two compact families, the isolation of the independent copies in Proposition 10.1, their application in Proposition 10.3 and the realization of the prescribed normal closure are proved in the paper.
 
-## Rebuild
+[BranchChecks.lean](BranchChecks.lean) imports the leaves of the project and reports the dependencies of 976 declarations, including 737 theorems. The 18 Wb modules contribute 136 declarations, the 98 Bq modules 720 and the 10 Rad modules 120.
 
-Use Lean 4.19.0 with the mathlib revision in lakefile.toml and Python 3.10 or newer. In this directory run
+## Lean 4.37.1
+
+127 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 121 declarations now depend on `Classical.choice`.
+
+<details>
+<summary>Show all 121 declaration names</summary>
+
+* `BranchCode.PreservesRows`
+* `BranchCode.Realizes`
+* `BranchCode.RestrictsAs`
+* `BranchCode.Witness`
+* `BranchCode.active`
+* `BranchCode.available`
+* `BranchCode.available_bracket`
+* `BranchCode.available_turn`
+* `BranchCode.chain_room`
+* `BranchCode.cutAt`
+* `BranchCode.cut_out`
+* `BranchCode.mute`
+* `BranchCode.mute_bracket`
+* `BranchCode.normal_step`
+* `BranchCode.onRow`
+* `BranchCode.onRow_apply`
+* `BranchCode.part`
+* `BranchCode.picture`
+* `BranchCode.point_bracket`
+* `BranchCode.remaining_room`
+* `BranchCode.rowMap`
+* `BranchCode.stable_comm`
+* `PatternCharacters.RegularTree.Aut`
+* `PatternCharacters.RegularTree.Branch.Agreement`
+* `PatternCharacters.RegularTree.Branch.Agreement.bracket`
+* `PatternCharacters.RegularTree.Branch.Agreement.inv`
+* `PatternCharacters.RegularTree.Branch.Agreement.mul`
+* `PatternCharacters.RegularTree.Branch.Agreement.symm`
+* `PatternCharacters.RegularTree.Branch.Agreement.trans`
+* `PatternCharacters.RegularTree.Branch.Fits`
+* `PatternCharacters.RegularTree.Branch.Fits.inv`
+* `PatternCharacters.RegularTree.Branch.Fits.mul`
+* `PatternCharacters.RegularTree.Branch.FreeBelow`
+* `PatternCharacters.RegularTree.Branch.Key.mark_ne`
+* `PatternCharacters.RegularTree.Branch.Local`
+* `PatternCharacters.RegularTree.Branch.Orbits`
+* `PatternCharacters.RegularTree.Branch.Sg`
+* `PatternCharacters.RegularTree.Branch.Spans`
+* `PatternCharacters.RegularTree.Branch.Stable`
+* `PatternCharacters.RegularTree.Branch.Stable.close`
+* `PatternCharacters.RegularTree.Branch.Supports`
+* `PatternCharacters.RegularTree.Branch.Supports.trivial`
+* `PatternCharacters.RegularTree.Branch.action_step`
+* `PatternCharacters.RegularTree.Branch.addr_inj`
+* `PatternCharacters.RegularTree.Branch.agree_pow`
+* `PatternCharacters.RegularTree.Branch.agreement_iff`
+* `PatternCharacters.RegularTree.Branch.atRow`
+* `PatternCharacters.RegularTree.Branch.at_mul`
+* `PatternCharacters.RegularTree.Branch.at_one`
+* `PatternCharacters.RegularTree.Branch.covered`
+* `PatternCharacters.RegularTree.Branch.depth_control`
+* `PatternCharacters.RegularTree.Branch.drift`
+* `PatternCharacters.RegularTree.Branch.drift_eq`
+* `PatternCharacters.RegularTree.Branch.eq_level`
+* `PatternCharacters.RegularTree.Branch.ext_level`
+* `PatternCharacters.RegularTree.Branch.ext_tree`
+* `PatternCharacters.RegularTree.Branch.height_plan`
+* `PatternCharacters.RegularTree.Branch.height_upper`
+* `PatternCharacters.RegularTree.Branch.highSet`
+* `PatternCharacters.RegularTree.Branch.high_support`
+* `PatternCharacters.RegularTree.Branch.hull`
+* `PatternCharacters.RegularTree.Branch.leaf`
+* `PatternCharacters.RegularTree.Branch.one_tilt`
+* `PatternCharacters.RegularTree.Branch.orbit`
+* `PatternCharacters.RegularTree.Branch.parts`
+* `PatternCharacters.RegularTree.Branch.prefix_pass`
+* `PatternCharacters.RegularTree.Branch.query`
+* `PatternCharacters.RegularTree.Branch.query_id`
+* `PatternCharacters.RegularTree.Branch.query_idle`
+* `PatternCharacters.RegularTree.Branch.same`
+* `PatternCharacters.RegularTree.Branch.sameK`
+* `PatternCharacters.RegularTree.Branch.same_orbit`
+* `PatternCharacters.RegularTree.Branch.slot`
+* `PatternCharacters.RegularTree.Branch.stable_self`
+* `PatternCharacters.RegularTree.Branch.tilt`
+* `PatternCharacters.RegularTree.Branch.tilt_chain`
+* `PatternCharacters.RegularTree.Branch.tilt_comm`
+* `PatternCharacters.RegularTree.Branch.tilt_one`
+* `PatternCharacters.RegularTree.Branch.tilt_st`
+* `PatternCharacters.RegularTree.Branch.turn_mem`
+* `PatternCharacters.RegularTree.act`
+* `PatternCharacters.RegularTree.act_inv`
+* `PatternCharacters.RegularTree.act_mul`
+* `PatternCharacters.RegularTree.act_nil`
+* `PatternCharacters.RegularTree.act_one`
+* `PatternCharacters.RegularTree.actors`
+* `PatternCharacters.RegularTree.length_preserved`
+* `PatternCharacters.RegularTree.level`
+* `PatternCharacters.RegularTree.level_normal`
+* `WeakBranch.Detected`
+* `WeakBranch.NullAtOne`
+* `WeakBranch.PointNull`
+* `WeakBranch.Sparse.Cover`
+* `WeakBranch.Sparse.Cover.down_run`
+* `WeakBranch.Sparse.Cover.local_scan`
+* `WeakBranch.Sparse.Cover.switch`
+* `WeakBranch.Sparse.Cover.switched`
+* `WeakBranch.Sparse.Next`
+* `WeakBranch.Sparse.Readable`
+* `WeakBranch.Sparse.Readable.equal`
+* `WeakBranch.Sparse.Tower`
+* `WeakBranch.Sparse.Tower.inhabited`
+* `WeakBranch.Traced`
+* `WeakBranch.Traced.const`
+* `WeakBranch.Traced.finite_test`
+* `WeakBranch.Traced.scanned`
+* `WeakBranch.Tree.Cycle`
+* `WeakBranch.Tree.Cycle.transport`
+* `WeakBranch.Tree.Readings`
+* `WeakBranch.Tree.on_orbit`
+* `WeakBranch.Tree.read_empty`
+* `WeakBranch.count`
+* `WeakBranch.diff`
+* `WeakBranch.good`
+* `WeakBranch.observe`
+* `WeakBranch.observe_eq`
+* `WeakBranch.scan`
+* `WeakBranch.scan_add`
+* `WeakBranch.scan_mul`
+* `WeakBranch.scan_neg`
+* `WeakBranch.shift`
+
+</details>
+
+The following 2 declarations no longer depend on `Classical.choice`.
+
+* `WeakBranch.Subnormal`
+* `WeakBranch.Tree.rigid_le`
+
+853 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --jobs 2 --report rebuilt.txt
+python verify-4.37.1.py
 ```
 
-The verifier compiles source files into an empty temporary directory, treats warnings as errors, and checks each printed axiom list. The source hashes in verification.txt apply to UTF-8 files with LF line endings. A different machine may print another platform on the first line. The verifier checks 126 proof modules and [BranchChecks.lean](BranchChecks.lean), which imports all the leaves and prints the dependencies of 976 distinct declarations. These include 737 theorems. The 18 Wb modules contribute 136 declarations, the 98 Bq modules 720 and the 10 Rad modules 120. The aggregate audit permits only `propext`, `Classical.choice` and `Quot.sound`.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/branch-groups-filtrations/tree/d17ef85a39920cc19ef46e987b3e4a1471c635b1).

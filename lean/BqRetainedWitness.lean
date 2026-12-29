@@ -32,7 +32,7 @@ variable [Finite X] [Nonempty X]
 omit [Nonempty X] in
 theorem moved_share (e : (active W m).Nonempty) :
     1 / (Nat.card X:ℝ)^m ≤ fraction W m := by
-  haveI : Nonempty ↥(active W m) := e.to_subtype
+  have : Nonempty ↥(active W m) := e.to_subtype
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast Nat.card_pos (α := ↥(active W m))
 

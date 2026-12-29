@@ -54,7 +54,7 @@ variable [Finite X] [Nonempty X]
 omit [Finite X] in
 theorem picture_size (H : Sg X) (n : ℕ) :
     ln (picture H n) = mass (level X n) H := by
-  rw [mass,← onRow_ker,Subgroup.relindex_ker]
+  rw [mass,← onRow_ker,Subgroup.relIndex_ker]
   rfl
 
 omit [Nonempty X] in

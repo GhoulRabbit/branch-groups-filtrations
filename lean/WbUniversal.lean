@@ -68,7 +68,7 @@ theorem universal_finite (I : Type*) [Finite I] (u : V) :
       ∀ (Q : Type t) [Group Q] [Finite Q], IsPGroup p Q →
         ∀ b : I → Q, Detected V a b := by
   obtain ⟨a, ha, _, h⟩ := universal.{t} T closed I u
-  letI : Fintype I := Fintype.ofFinite I
+  let : Fintype I := Fintype.ofFinite I
   exact ⟨a, ha, fun Q _ _ hp b => h Q hp b
     ⟨Finset.univ, fun i hi => (hi (Finset.mem_univ i)).elim⟩⟩
 

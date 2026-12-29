@@ -44,7 +44,7 @@ theorem price_comparison (T : System G K c) (hd : 2 ≤ Nat.card X)
     mass N (cutAt G H j) - err G H (j+n) ≤ mass N H ∧
     mass N H ≤ mass N (cutAt G H j) + 2*ε*mass N G := by
   have d := dual_push T R cN u (cut_le G H j) (cut_dom G H (Nat.le_add_right j n))
-  refine ⟨d.1, d.2.trans (add_le_add_left ((roof_gap T hd x e).trans ?_) _)⟩
+  refine ⟨d.1, d.2.trans (add_le_add_right ((roof_gap T hd x e).trans ?_) _)⟩
   linarith only [mul_le_mul_of_nonneg_left q he.le]
 
 end BranchCode

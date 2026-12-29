@@ -1,6 +1,6 @@
 import BqDerivedAlternative
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 open PatternCharacters PatternCharacters.RegularTree PatternCharacters.RegularTree.Branch
 namespace BranchCode
 
@@ -12,7 +12,7 @@ theorem bounded_stop (T : System G K c) (hd : 2 ≤ Nat.card X)
     (dt : G ⊓ level X t ≤ hull ⁅K,K⁆) (R : Kernel G H)
     (no : ¬ Descends H) : Stops H := by
   unfold Descends at no
-  push_neg at no
+  push Not at no
   obtain ⟨m,h⟩ := no
   have low (z : ℕ) : G ⊓ level X (m+t) ≤ derivedAt H z := by
     have q := at_track T hd dt R z

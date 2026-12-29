@@ -1,6 +1,6 @@
 import BqOpenSeries
 noncomputable section
-open scoped Classical BigOperators
+open scoped Classical BigOperators commutatorElement
 open PatternCharacters PatternCharacters.RegularTree PatternCharacters.RegularTree.Branch
 namespace BranchCode
 
@@ -20,9 +20,9 @@ theorem rows_realize [Nonempty X] (H : Sg X) (n : ℕ) :
   exact ⟨fun e => congrArg Subtype.val e,fun e => Subtype.ext e⟩
 
 theorem descends_iff [Nonempty X] (H : Sg X) :
-    Descends H ↔ ∀ n, IsSolvable (picture H n) := by
+    Descends H ↔ ∀ n, Group.IsSolvable (picture H n) := by
   have step (n j : ℕ) : derivedAt H j ≤ level X n ↔
-      derivedSeries (picture H n) j = ⊥ :=
+      Subgroup.derivedSeries (picture H n) j = ⊥ :=
     (tower_fixes _ _ _).trans (abstract_steps (rows_realize H n) j)
   constructor
   · intro h n
@@ -36,7 +36,7 @@ variable [Finite X] [Nonempty X] {i p q : ℕ}
 
 theorem reading_length (T : System G K c) (hd : 2 ≤ Nat.card X)
     (dt : G ⊓ level X t ≤ hull ⁅K,K⁆) (R : Kernel G H) (n j : ℕ) :
-    derivedSeries (picture H n) j = ⊥ ↔ n ≤ track H j := by
+    Subgroup.derivedSeries (picture H n) j = ⊥ ↔ n ≤ track H j := by
   rw [← abstract_steps (rows_realize H n),← tower_fixes]
   exact exact_depth (at_track T hd dt R j) _
 

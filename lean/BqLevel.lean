@@ -24,8 +24,7 @@ theorem row_kernel (G : Sg X) (n : ℕ) : Kernel G (G ⊓ level X n) where
   sub := inf_le_left
   stable := by
     intro g hg a ha
-    exact ⟨stable_self G hg ha.1,Subgroup.Normal.conj_mem (inferInstance :
-      (level X n).Normal) _ ha.2 g⟩
+    exact ⟨stable_self G hg ha.1,Subgroup.Normal.conj_mem (H := level X n) _ ha.2 g⟩
   deep := ⟨n,le_rfl⟩
 
 theorem pic_closure [Nonempty X] (K : Sg X) (n : ℕ) :
@@ -42,8 +41,8 @@ theorem pic_inter [Nonempty X] {V : Sg X} (h : V ≤ G) (n : ℕ) :
   rw [picture_size,mass,mass]
   have e : (G ⊓ level X n) ⊓ V = level X n ⊓ V := by
     rw [inf_right_comm,inf_of_le_right h,inf_comm]
-  rw [← Subgroup.inf_relindex_left V (G ⊓ level X n),inf_comm V,e,inf_comm,
-    Subgroup.inf_relindex_left]
+  rw [← Subgroup.inf_relIndex_left V (G ⊓ level X n),inf_comm V,e,inf_comm,
+    Subgroup.inf_relIndex_left]
 
 variable [Finite X] [Nonempty X]
 
@@ -61,12 +60,12 @@ theorem block_cost (T : System G K c) (hd : 2 ≤ Nat.card X) (n s : ℕ) :
   let w := seed X n
   have h := cap_upper T R hd le_rfl Supports.trivial w
   rw [count_full,← private_card] at h
-  have f : (K ⊓ level X s).relindex K ≠ 0 := by
-    rw [Subgroup.inf_relindex_left]
+  have f : (K ⊓ level X s).relIndex K ≠ 0 := by
+    rw [Subgroup.inf_relIndex_left]
     exact cut_fin _ _
-  have i := Subgroup.relindex_le_of_le_left (private_low T w
+  have i := Subgroup.relIndex_le_of_le_left (private_low T w
     (show G ⊓ level X (n+s) ≤ G ⊓ level X (n+s) from le_rfl)) f
-  rw [Subgroup.inf_relindex_left] at i
+  rw [Subgroup.inf_relIndex_left] at i
   have q := bits_mono (R.fin le_rfl) (h.trans
     (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left i _)))
   rw [bits_times (pow_ne_zero _ (cut_fin _ _)) (pow_ne_zero _ (letters_pos X).ne'),

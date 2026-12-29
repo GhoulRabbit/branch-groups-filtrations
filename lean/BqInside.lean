@@ -1,6 +1,7 @@
 import BqHit
 import BqBlock
 noncomputable section
+open scoped commutatorElement
 open scoped Classical BigOperators
 open PatternCharacters PatternCharacters.RegularTree PatternCharacters.RegularTree.Branch
 namespace BranchCode

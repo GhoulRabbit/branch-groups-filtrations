@@ -25,7 +25,7 @@ theorem derived_step (T : System G K c) (dt : G ⊓ level X t ≤ hull ⁅K,K⁆
     rintro _ ⟨x,hx,rfl⟩
     apply h
     refine ⟨T.sub (T.localize _ hx),?_⟩
-    simpa only [i.property] using place_st i.val x
+    simpa only [i.property] using! place_st i.val x
   have d := Subgroup.commutator_mono a a
   rw [← Subgroup.map_commutator] at d
   exact hull_place (H := ⁅K,K⁆) (J := ⁅V,V⁆)

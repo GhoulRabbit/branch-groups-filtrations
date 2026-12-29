@@ -12,8 +12,8 @@ theorem Cycle.modify (C : T.Cycle x y z) (hd : T.below u x) (f : V → ZMod p) :
       k • (b • (z ^ m • y)) = b • (z ^ ((f (b • x)).val + m) • y) := by
   classical
   let X := ↥(orbit (T.rigid u) x)
-  haveI : Finite X := (T.finite x).subset (orbit_subgroup_subset _ _)
-  letI : Fintype X := Fintype.ofFinite X
+  have : Finite X := (T.finite x).subset (orbit_subgroup_subset _ _)
+  let : Fintype X := Fintype.ofFinite X
   have reps (v : X) : ∃ g ∈ T.rigid u, g • x = v.val := by
     obtain ⟨a, ha⟩ := v.property
     exact ⟨a.val, a.property, ha⟩
@@ -53,20 +53,20 @@ theorem Cycle.scan_word (C : T.Cycle x y z) (hd : T.below u x) (f : V → ZMod p
     split
     · exact (T.rigid u).mul_mem (ha j) hk
     · exact ha j
-  refine ⟨b, hb, fun j hj => if_neg hj, ?_⟩
+  refine ⟨b, hb, fun j hj => ite_eq_right hj, ?_⟩
   intro w
   induction w with
   | nil => simp [ev, scan]
   | cons j w ih =>
     rw [ev, ev, mul_smul, ih, mul_smul, scan]
     by_cases e : i = j
-    · rw [if_pos e, show b j = a j * k from if_pos e, mul_smul,
+    · rw [ite_eq_left e, show b j = a j * k from ite_eq_left e, mul_smul,
         h (ev a w) (T.word_rigid ha w)]
       apply congrArg (a j • ·)
       apply congrArg (ev a w • ·)
       rw [C.periodEq, Nat.cast_add, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val,
         ZMod.natCast_zmod_val]
-    · rw [if_neg e, zero_add, show b j = a j from if_neg e]
+    · rw [ite_eq_right e, zero_add, show b j = a j from ite_eq_right e]
 
 theorem lift_reading (hd : T.below u x) (f : V → ZMod p) (a : I → G)
     (ha : ∀ j, a j ∈ T.rigid u) (i : I) :

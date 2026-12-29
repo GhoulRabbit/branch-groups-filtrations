@@ -47,7 +47,7 @@ theorem tower_parts (W : Sg X) (j m z : ℕ) {p : ℝ}
     (h : ∀ v ∈ active W j, ∃ V ≤ tower z (picture W (j+m)),
       p ≤ ln V ∧ ∀ g ∈ V, ∀ x, parent j x ≠ v → g x = x) :
     (Nat.card (active W j) : ℝ) * p ≤ ln (tower z (picture W (j+m))) := by
-  letI := Fintype.ofFinite (Row X j)
+  let := Fintype.ofFinite (Row X j)
   have a := sum_parts (tower z (picture W (j+m))) (parent j) (active W j).toFinset
     (a := p) (fun i hi => h i (by simpa using hi))
   rw [Set.toFinset_card,← Nat.card_eq_fintype_card] at a

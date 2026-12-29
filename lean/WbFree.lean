@@ -23,7 +23,7 @@ theorem null_generator {a : I → G} (h : NullAtOne a) : NullAtOne (generator a)
 
 omit [IsTopologicalGroup G] in
 theorem null_finite [Finite I] (a : I → G) : NullAtOne a := by
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite I
   exact fun _ _ _ => ⟨Finset.univ, fun i hi => (hi (Finset.mem_univ i)).elim⟩
 
 namespace Tree

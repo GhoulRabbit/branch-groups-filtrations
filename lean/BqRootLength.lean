@@ -8,14 +8,14 @@ namespace BranchCode
 variable {X : Type} {G K H V W : Sg X} {c t k n m j r b s : ℕ}
 
 theorem tower_top {M : Type} [Group M] (i : ℕ) :
-    tower i (⊤ : Subgroup M) = derivedSeries M i := by
+    tower i (⊤ : Subgroup M) = Subgroup.derivedSeries M i := by
   induction i with
   | zero => rfl
-  | succ i ih => rw [tower,ih,derivedSeries_succ]
+  | succ i ih => rw [tower,ih,Subgroup.derivedSeries_succ]
 
-theorem solvable_picture {M : Type} [Group M] (U : Subgroup M) [IsSolvable U] :
+theorem solvable_picture {M : Type} [Group M] (U : Subgroup M) [Group.IsSolvable U] :
     ∃ i, tower i U ≤ ⊥ := by
-  obtain ⟨i,h⟩ := IsSolvable.solvable (G:=U)
+  obtain ⟨i,h⟩ := Group.IsSolvable.solvable (G:=U)
   refine ⟨i,?_⟩
   have f := tower_map U.subtype i ⊤
   rw [← MonoidHom.range_eq_map,U.range_subtype,tower_top,h,Subgroup.map_bot] at f
@@ -23,7 +23,7 @@ theorem solvable_picture {M : Type} [Group M] (U : Subgroup M) [IsSolvable U] :
 
 theorem roots_prime [Finite X] {p : ℕ} [Fact (Nat.Prime p)]
     (root : IsPGroup p (picture G 1)) : ∃ i, tower i (picture G 1) ≤ ⊥ := by
-  haveI := root.isNilpotent
+  have := root.isNilpotent
   exact solvable_picture _
 
 variable [Nonempty X]
